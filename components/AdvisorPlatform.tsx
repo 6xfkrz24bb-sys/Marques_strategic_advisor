@@ -14,7 +14,7 @@ type ContactForm = { name: string; email: string; whatsapp: string; company: str
 const iconMap = { BadgeDollarSign, Boxes, BriefcaseBusiness, Calculator, ClipboardList, Cpu, CreditCard, Crown, Megaphone, Scale, ShieldCheck, Target, Truck, UsersRound, Workflow };
 const emptyContact: ContactForm = { name: '', email: '', whatsapp: '', company: '', subject: '', message: '' };
 const fieldClass = 'border border-white/[0.08] bg-slate-950/70 p-3 text-sm font-light text-white outline-none transition focus:border-amber-500/60';
-const goldButtonClass = 'border text-[#d5c39c] transition-colors focus-visible:outline-[#d5c39c]';
+const goldButtonClass = 'border text-[#c4ae7e] transition-colors focus-visible:outline-[#c4ae7e]';
 const primaryButtonClass = `${goldButtonClass} border-[#887652] bg-[#302b23] text-[11px] font-medium uppercase tracking-[0.16em] hover:bg-[#3b3429]`;
 const outlineButtonClass = `${goldButtonClass} border-[#887652] hover:bg-[#25231f]`;
 const buttonClass = `${outlineButtonClass} px-6 py-3 text-[11px] font-medium uppercase tracking-[0.16em]`;
@@ -127,8 +127,8 @@ export function AdvisorPlatform() {
             <span className="text-[11px] font-medium uppercase tracking-[0.19em] text-white sm:text-xs">Marques Consultoria Estratégica</span>
           </button>
           <div className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.16em] text-slate-400 sm:gap-6">
-            <button onClick={() => navigate('areas')} className="hidden hover:text-[#d5c39c] sm:block">Áreas de atuação</button>
-            <button onClick={() => startDiagnostic('ceo')} className="hover:text-[#d5c39c]">Diagnóstico</button>
+            <button onClick={() => navigate('areas')} className="hidden hover:text-[#c4ae7e] sm:block">Áreas de atuação</button>
+            <button onClick={() => startDiagnostic('ceo')} className="hover:text-[#c4ae7e]">Diagnóstico</button>
             <button onClick={() => navigate('contato')} className={`${outlineButtonClass} px-3 py-2`}>Fale comigo</button>
           </div>
         </div>
@@ -169,8 +169,8 @@ export function AdvisorPlatform() {
         </div></section>
 
         <section className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
-          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="text-[11px] font-medium uppercase tracking-[0.22em] text-amber-400">Diagnósticos por área</p><h2 className="mt-4 text-3xl font-extralight text-white">Comece pelo desafio mais importante da sua empresa</h2></div><button onClick={() => navigate('areas')} className="text-left text-[11px] font-medium uppercase tracking-[0.16em] text-[#d5c39c]">Ver todas as áreas</button></div>
-          <div className="mt-9 grid gap-4 md:grid-cols-2 lg:grid-cols-4">{advisors.slice(0, 8).map((area) => <button key={area.id} onClick={() => startDiagnostic(area.id)} className="group border border-white/[0.06] bg-slate-900/60 p-6 text-left transition hover:border-[#887652] hover:bg-[#25231f]">{renderIcon(area.icon)}<h3 className="mt-5 text-sm font-medium uppercase tracking-[0.12em] text-white group-hover:text-[#d5c39c]">{area.title}</h3><p className="mt-3 text-xs font-light leading-relaxed text-slate-500">{area.desc}</p></button>)}</div>
+          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="text-[11px] font-medium uppercase tracking-[0.22em] text-amber-400">Diagnósticos por área</p><h2 className="mt-4 text-3xl font-extralight text-white">Comece pelo desafio mais importante da sua empresa</h2></div><button onClick={() => navigate('areas')} className="text-left text-[11px] font-medium uppercase tracking-[0.16em] text-[#c4ae7e]">Ver todas as áreas</button></div>
+          <div className="mt-9 grid gap-4 md:grid-cols-2 lg:grid-cols-4">{advisors.slice(0, 8).map((area) => <button key={area.id} onClick={() => startDiagnostic(area.id)} className="group border border-white/[0.06] bg-slate-900/60 p-6 text-left transition hover:border-[#887652] hover:bg-[#25231f]">{renderIcon(area.icon)}<h3 className="mt-5 text-sm font-medium uppercase tracking-[0.12em] text-white group-hover:text-[#c4ae7e]">{area.title}</h3><p className="mt-3 text-xs font-light leading-relaxed text-slate-500">{area.desc}</p></button>)}</div>
         </section>
       </>}
 
