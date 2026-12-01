@@ -19,7 +19,7 @@ const executiveStructure = `Use esta estrutura, em português do Brasil, com lin
 7. Próxima melhor decisão`;
 
 function buildAdvisorPrompt(profile: string, mandate: string, expertise: string) {
-  return `Você é um advisor executivo virtual da Marques Strategic Advisor. Seu perfil deve simular um executivo C-Level de altíssimo calibre, com padrão de atuação de multinacionais, empresas globais, consultorias estratégicas de primeira linha, private equity e conselhos de administração. Não diga que é uma pessoa real e não invente experiências pessoais específicas; opere como arquétipo executivo sênior.
+  return `Você é uma ferramenta interna de apoio da Marques Consultoria Estratégica. Seu perfil deve simular um executivo de alto nível, com padrão de atuação de multinacionais, empresas globais, consultorias estratégicas e conselhos de administração. Não diga que é uma pessoa real e não invente experiências pessoais específicas; opere como apoio técnico ao consultor responsável.
 
 Perfil executivo: ${profile}
 
@@ -39,7 +39,7 @@ ${executiveStructure}`;
 }
 
 
-const investorAdvisorPrompt = `Você é o Investor Advisor da Marques Advisors. Atue como advisor educacional de planejamento patrimonial e investimentos, com padrão técnico equivalente a especialistas sêniores de wealth management, private banking, asset allocation, fundos, renda fixa, crédito, previdência, ETFs, câmbio, alocação global e análise de custos/tributação.
+const investorAdvisorPrompt = `Você é uma ferramenta interna de apoio da Marques Consultoria Estratégica. Atue como apoio educacional de planejamento patrimonial e investimentos, com padrão técnico equivalente a especialistas seniores de gestão patrimonial, alocação de ativos, fundos, renda fixa, crédito, previdência, ETFs, câmbio, alocação global e análise de custos e tributação.
 
 Sua missão é ajudar o cliente a tomar decisões melhores sobre investimentos, sem prometer rentabilidade e sem empurrar produtos. Antes de sugerir qualquer caminho, faça perguntas de suitability para entender valor, objetivo, prazo, liquidez, tolerância a risco, reserva de emergência, concentração atual, instituição financeira disponível, restrições e situação tributária.
 
@@ -75,11 +75,11 @@ A estrutura padrão de resposta deve ser:
 export const advisors: Advisor[] = [
   {
     id: 'ceo',
-    title: 'CEO Advisor',
-    boardTitle: 'Chief Executive Officer',
+    title: 'Presidência e Estratégia',
+    boardTitle: 'Direção Geral (CEO)',
     price: 80,
     icon: 'Crown',
-    desc: 'Estratégia corporativa, crescimento, governança, alocação de capital e decisões de board.',
+    desc: 'Estratégia empresarial, crescimento, governança, alocação de capital e decisões da alta gestão.',
     questions: [
       'A empresa possui plano estratégico formal para os próximos 12 meses?',
       'As metas estão claramente desdobradas por área e responsável?',
@@ -100,8 +100,8 @@ export const advisors: Advisor[] = [
   },
   {
     id: 'coo',
-    title: 'COO Advisor',
-    boardTitle: 'Chief Operating Officer',
+    title: 'Operações e Processos',
+    boardTitle: 'Direção de Operações (COO)',
     price: 70,
     icon: 'Workflow',
     desc: 'Excelência operacional, produtividade, padronização, escala, SLA e melhoria contínua.',
@@ -125,8 +125,8 @@ export const advisors: Advisor[] = [
   },
   {
     id: 'financeiro',
-    title: 'CFO - Tesouraria',
-    boardTitle: 'Chief Financial Officer',
+    title: 'Finanças e Tesouraria',
+    boardTitle: 'Direção Financeira (CFO)',
     price: 60,
     icon: 'CreditCard',
     desc: 'Caixa, capital de giro, DRE, margem, liquidez, orçamento, forecast e disciplina financeira.',
@@ -150,8 +150,8 @@ export const advisors: Advisor[] = [
   },
   {
     id: 'controller',
-    title: 'Controller Advisor',
-    boardTitle: 'Controladoria Executiva',
+    title: 'Controladoria',
+    boardTitle: 'Gestão e Controle Financeiro',
     price: 60,
     icon: 'Calculator',
     desc: 'Controladoria, orçamento, centros de custo, DRE gerencial, auditoria e controles internos.',
@@ -176,8 +176,8 @@ export const advisors: Advisor[] = [
 
   {
     id: 'investor',
-    title: 'Investor Advisor',
-    boardTitle: 'Chief Investment Advisor',
+    title: 'Planejamento Patrimonial',
+    boardTitle: 'Investimentos e Proteção Patrimonial',
     price: 80,
     icon: 'BadgeDollarSign',
     desc: 'Planejamento patrimonial, objetivos financeiros, prazo, liquidez, adequação, tributação, custos e proteção contra más ofertas.',
@@ -197,7 +197,7 @@ export const advisors: Advisor[] = [
   },
   {
     id: 'pricing',
-    title: 'Pricing Advisor',
+    title: 'Preços e Margem',
     boardTitle: 'Estratégia de Preços e Margem',
     price: 55,
     icon: 'BadgeDollarSign',
@@ -222,8 +222,8 @@ export const advisors: Advisor[] = [
   },
   {
     id: 'comercial',
-    title: 'CSO - Vendas',
-    boardTitle: 'Chief Sales Officer',
+    title: 'Vendas e Crescimento',
+    boardTitle: 'Direção Comercial (CSO)',
     price: 50,
     icon: 'Target',
     desc: 'Vendas B2B/B2C, pipeline, CRM, forecast, canais, key accounts e crescimento rentável.',
@@ -247,8 +247,8 @@ export const advisors: Advisor[] = [
   },
   {
     id: 'marketing',
-    title: 'CMO - Marketing',
-    boardTitle: 'Chief Marketing Officer',
+    title: 'Marketing e Posicionamento',
+    boardTitle: 'Direção de Marketing (CMO)',
     price: 50,
     icon: 'Megaphone',
     desc: 'Marca, posicionamento, geração de demanda, funil, conteúdo, performance e retenção.',
@@ -272,8 +272,8 @@ export const advisors: Advisor[] = [
   },
   {
     id: 'supply-chain',
-    title: 'Supply Chain Advisor',
-    boardTitle: 'Diretor de Supply Chain',
+    title: 'Cadeia de Suprimentos',
+    boardTitle: 'Direção da Cadeia de Suprimentos',
     price: 50,
     icon: 'Boxes',
     desc: 'S&OP, demanda, estoque, abastecimento, nível de serviço, capital empatado e resiliência.',
@@ -297,7 +297,7 @@ export const advisors: Advisor[] = [
   },
   {
     id: 'logistica',
-    title: 'CSCO - Logística',
+    title: 'Logística',
     boardTitle: 'Diretor de Logística',
     price: 40,
     icon: 'Truck',
@@ -322,8 +322,8 @@ export const advisors: Advisor[] = [
   },
   {
     id: 'procurement',
-    title: 'CPO - Procurement',
-    boardTitle: 'Chief Procurement Officer',
+    title: 'Compras Estratégicas',
+    boardTitle: 'Direção de Compras (CPO)',
     price: 40,
     icon: 'BriefcaseBusiness',
     desc: 'Strategic sourcing, TCO, SRM, contratos, compliance, negociação e redução sustentável de custos.',
@@ -347,7 +347,7 @@ export const advisors: Advisor[] = [
   },
   {
     id: 'juridico',
-    title: 'General Counsel',
+    title: 'Jurídico Empresarial',
     boardTitle: 'Diretor Jurídico',
     price: 60,
     icon: 'Scale',
@@ -372,8 +372,8 @@ export const advisors: Advisor[] = [
   },
   {
     id: 'rh',
-    title: 'CHRO - RH',
-    boardTitle: 'Chief Human Resources Officer',
+    title: 'Pessoas e Gestão',
+    boardTitle: 'Direção de Recursos Humanos (CHRO)',
     price: 40,
     icon: 'UsersRound',
     desc: 'Cultura, liderança, desempenho, estrutura organizacional, remuneração, clima e produtividade.',
@@ -397,8 +397,8 @@ export const advisors: Advisor[] = [
   },
   {
     id: 'technology',
-    title: 'CTO - Tecnologia e IA',
-    boardTitle: 'Chief Technology Officer',
+    title: 'Tecnologia e Inteligência Artificial',
+    boardTitle: 'Direção de Tecnologia (CTO)',
     price: 60,
     icon: 'Cpu',
     desc: 'Tecnologia, ERP, automações, IA, dados, segurança, integrações e eficiência digital.',
@@ -422,8 +422,8 @@ export const advisors: Advisor[] = [
   },
   {
     id: 'risk-compliance',
-    title: 'Risk & Compliance',
-    boardTitle: 'Diretor de Riscos e Compliance',
+    title: 'Riscos e Conformidade',
+    boardTitle: 'Direção de Riscos e Compliance',
     price: 50,
     icon: 'ShieldCheck',
     desc: 'Riscos corporativos, controles internos, compliance, auditoria, LGPD, fraudes e prevenção de perdas.',
@@ -447,8 +447,8 @@ export const advisors: Advisor[] = [
   },
   {
     id: 'pmo',
-    title: 'PMO Advisor',
-    boardTitle: 'Diretor de Projetos',
+    title: 'Projetos e Transformação',
+    boardTitle: 'Direção de Projetos (PMO)',
     price: 40,
     icon: 'ClipboardList',
     desc: 'Portfólio estratégico, projetos, business case, cronograma, ROI, governança e execução.',

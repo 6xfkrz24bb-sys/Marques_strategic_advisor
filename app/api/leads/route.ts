@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { cleanString, isEmail, optionalString, safeArray } from '@/lib/api-validation';
 import { badRequest, serverError } from '@/lib/http';
+import { notifyMateus } from '@/lib/email-notification';
 
 export async function POST(request: NextRequest) {
   const body = await request.json().catch(() => null);
@@ -28,5 +29,16 @@ export async function POST(request: NextRequest) {
     .single();
 
   if (error) return serverError();
-  return NextResponse.json({ ok: true, id: data.id });
+
+  const company = optionalString(body?.company, 160);
+  const whatsapp = optionalString(body?.whatsapp, 60);
+  const area = optionalString(body?.agentId, 80);
+  const score = Number.isFinite(body?.score) ? Math.max(0, Math.min(100, Number(body.score))) : null;
+  const emailSent = await notifyMateus({
+    subject: `Novo diagnóstico pelo site - ${company || name}`,
+    title: 'Novo diagnóstico concluído',
+    fields: [['Nome', name], ['Empresa', company], ['E-mail', email], ['WhatsApp', whatsapp], ['Área', area], ['Resultado', score === null ? null : `${score}%`]]
+  }).catch(() => false);
+
+  return NextResponse.json({ ok: true, id: data.id, emailSent });
 }

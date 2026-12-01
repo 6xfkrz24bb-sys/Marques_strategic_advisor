@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "MSA | Marques Advisors",
-  "short_name": "MSA",
-  "description": "Consultoria Estratégica",
+  "name": "Marques Consultoria Estratégica",
+  "short_name": "Marques Consultoria",
+  "description": "Consultoria estratégica para pequenas e médias empresas",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
