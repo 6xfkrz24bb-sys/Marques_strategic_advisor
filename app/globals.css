@@ -11,21 +11,25 @@ html { scroll-behavior: smooth; }
 
 body {
   min-height: 100vh;
-  background: #020617;
-  color: #e2e8f0;
+  background: theme(colors.brand.night);
+  color: theme(colors.brand.ivory);
   letter-spacing: 0.005em;
+}
+
+.consulting-page {
+  background-image: radial-gradient(ellipse 75% 36rem at 50% 0, #151E30, transparent);
 }
 
 input, textarea, select, button { font: inherit; }
 button { cursor: pointer; }
-button:focus-visible, input:focus-visible, textarea:focus-visible {
-  outline: 1px solid rgb(251 191 36 / 0.75);
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 1px solid theme(colors.brand.gold);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: rgb(245 158 11 / 0.28);
-  color: #fff;
+  background: theme(colors.brand.rim);
+  color: theme(colors.brand.night);
 }
 
 @media (prefers-reduced-motion: reduce) {
