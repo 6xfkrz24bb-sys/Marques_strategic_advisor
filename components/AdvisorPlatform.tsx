@@ -7,6 +7,7 @@ import {
   TrendingUp, Truck, UsersRound, Workflow
 } from 'lucide-react';
 import { advisors, getAdvisor } from '@/lib/advisors';
+import { isEmail } from '@/lib/api-validation';
 
 type ViewName = 'inicio' | 'areas' | 'diagnostico' | 'contato';
 type ContactForm = { name: string; email: string; whatsapp: string; company: string; subject: string; message: string };
@@ -40,6 +41,7 @@ export function AdvisorPlatform() {
   const [quizStep, setQuizStep] = useState(0);
   const [quizAnswers, setQuizAnswers] = useState<boolean[]>([]);
   const [quizFinished, setQuizFinished] = useState(false);
+  const [diagnosticStarted, setDiagnosticStarted] = useState(false);
   const [leadName, setLeadName] = useState('');
   const [leadEmail, setLeadEmail] = useState('');
   const [leadWhatsapp, setLeadWhatsapp] = useState('');
@@ -68,7 +70,22 @@ export function AdvisorPlatform() {
     setQuizStep(0);
     setQuizAnswers([]);
     setQuizFinished(false);
+    setDiagnosticStarted(false);
     navigate('diagnostico');
+  }
+
+  function submitDiagnostic(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const name = leadName.trim();
+    const email = leadEmail.trim();
+    if (!name || !isEmail(email)) {
+      setAlertMessage(!name ? 'Informe seu nome para iniciar o diagnóstico.' : 'Informe um e-mail válido para iniciar o diagnóstico.');
+      return;
+    }
+    setLeadName(name);
+    setLeadEmail(email);
+    setAlertMessage('');
+    setDiagnosticStarted(true);
   }
 
   async function answerQuestion(answer: boolean) {
@@ -181,7 +198,7 @@ export function AdvisorPlatform() {
 
       {view === 'diagnostico' && <section className="mx-auto max-w-3xl px-6 py-14">
         <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-brand-gold">Diagnóstico inicial gratuito</p><h1 className="mt-4 text-3xl font-extralight text-brand-ivory">{diagnosticArea.title}</h1><p className="mt-3 text-sm font-light text-brand-muted">{diagnosticArea.desc}</p>
-        {!leadName || !leadEmail ? <form onSubmit={(event) => { event.preventDefault(); setAlertMessage(''); }} className="mt-9 grid gap-4 border border-brand-ivory/[0.06] bg-brand-panel/60 p-7 sm:grid-cols-2"><div className="mb-2 sm:col-span-2"><h2 className="font-normal text-brand-ivory">Antes de começar</h2><p className="mt-2 text-sm font-light leading-relaxed text-brand-muted">Informe seus dados para relacionarmos o resultado ao contexto da sua empresa.</p></div><input required placeholder="Seu nome *" value={leadName} onChange={(e) => setLeadName(e.target.value)} className={fieldClass} /><input required type="email" placeholder="Seu e-mail *" value={leadEmail} onChange={(e) => setLeadEmail(e.target.value)} className={fieldClass} /><input placeholder="WhatsApp" value={leadWhatsapp} onChange={(e) => setLeadWhatsapp(e.target.value)} className={fieldClass} /><input placeholder="Empresa ou negócio" value={leadCompany} onChange={(e) => setLeadCompany(e.target.value)} className={fieldClass} /><button className={`${primaryButtonClass} py-3 sm:col-span-2`}>Iniciar diagnóstico</button></form>
+        {!diagnosticStarted ? <form onSubmit={submitDiagnostic} className="mt-9 grid gap-4 border border-brand-ivory/[0.06] bg-brand-panel/60 p-7 sm:grid-cols-2"><div className="mb-2 sm:col-span-2"><h2 className="font-normal text-brand-ivory">Antes de começar</h2><p className="mt-2 text-sm font-light leading-relaxed text-brand-muted">Informe seus dados para relacionarmos o resultado ao contexto da sua empresa.</p></div><input required placeholder="Seu nome *" value={leadName} onChange={(e) => setLeadName(e.target.value)} className={fieldClass} /><input required type="email" maxLength={180} placeholder="Seu e-mail *" value={leadEmail} onChange={(e) => setLeadEmail(e.target.value)} className={fieldClass} /><input placeholder="WhatsApp" value={leadWhatsapp} onChange={(e) => setLeadWhatsapp(e.target.value)} className={fieldClass} /><input placeholder="Empresa ou negócio" value={leadCompany} onChange={(e) => setLeadCompany(e.target.value)} className={fieldClass} /><button type="submit" className={`${primaryButtonClass} py-3 sm:col-span-2`}>Iniciar diagnóstico</button></form>
         : quizFinished ? <div className="mt-9 border border-brand-ivory/[0.06] bg-brand-panel/60 p-8"><p className="text-[11px] font-medium uppercase tracking-[0.18em] text-brand-muted/90">Resultado inicial</p><div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:gap-5"><span className="text-6xl font-extralight text-brand-gold">{score}%</span><span className="pb-2 text-lg font-light text-brand-ivory">{scoreContext.label}</span></div><p className="mt-6 text-sm font-light leading-relaxed text-brand-ivory/85">{scoreContext.text}</p><div className="mt-7 border-l border-brand-gold/60 bg-brand-night/70 p-4 text-sm font-light leading-relaxed text-brand-muted">Este resultado é uma triagem inicial. Uma recomendação segura depende de contexto, dados e entendimento das prioridades do negócio.</div><div className="mt-8 flex flex-col gap-3 sm:flex-row"><button onClick={requestPersonalAnalysis} className={`${primaryButtonClass} px-6 py-3`}>Quero uma análise personalizada</button><button onClick={() => navigate('areas')} className={buttonClass}>Avaliar outra área</button></div></div>
         : <div className="mt-9 border border-brand-ivory/[0.06] bg-brand-panel/60 p-8"><div className="flex justify-between gap-4 text-[10px] font-medium uppercase tracking-[0.16em] text-brand-muted/90"><span>{diagnosticArea.title}</span><span>{quizStep + 1} de {diagnosticArea.questions.length}</span></div><div className="mt-6 h-px bg-brand-line"><div className="h-px bg-brand-gold transition-all" style={{ width: `${((quizStep + 1) / diagnosticArea.questions.length) * 100}%` }} /></div><p className="mt-8 min-h-20 text-xl font-extralight leading-relaxed text-brand-ivory">{diagnosticArea.questions[quizStep]}</p><div className="mt-8 grid grid-cols-2 gap-4"><button onClick={() => answerQuestion(true)} className={`${primaryButtonClass} py-3`}>Sim</button><button onClick={() => answerQuestion(false)} className="border border-brand-ivory/10 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-brand-ivory hover:bg-brand-ivory/[0.04]">Não</button></div></div>}
       </section>}
