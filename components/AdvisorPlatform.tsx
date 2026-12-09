@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BadgeDollarSign, BarChart3, Boxes, BriefcaseBusiness, Calculator, CheckCircle2,
   ClipboardList, Cpu, CreditCard, Crown, Mail, Megaphone, Scale, ShieldCheck, Sparkles, Target,
@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { advisors, getAdvisor } from '@/lib/advisors';
 import { isEmail } from '@/lib/api-validation';
+import { LeadSubmissionError, submitSiteLead } from '@/lib/lead-submission';
 
 type ViewName = 'inicio' | 'areas' | 'diagnostico' | 'contato';
 type ContactForm = { name: string; email: string; whatsapp: string; company: string; subject: string; message: string };
@@ -47,12 +48,22 @@ export function AdvisorPlatform() {
   const [leadWhatsapp, setLeadWhatsapp] = useState('');
   const [leadCompany, setLeadCompany] = useState('');
   const [contact, setContact] = useState<ContactForm>(emptyContact);
-  const [alertMessage, setAlertMessage] = useState('');
-  const [isBusy, setIsBusy] = useState(false);
+  const [diagnosticNotice, setDiagnosticNotice] = useState('');
+  const [contactNotice, setContactNotice] = useState('');
+  const [diagnosticBusy, setDiagnosticBusy] = useState(false);
+  const [contactBusy, setContactBusy] = useState(false);
+  const [contactNeedsRetry, setContactNeedsRetry] = useState(false);
+  const diagnosticKey = useRef<string | null>(null);
+  const contactKey = useRef<string | null>(null);
+  const diagnosticInFlight = useRef(false);
+  const contactInFlight = useRef(false);
+  const answeredStep = useRef(-1);
 
   const diagnosticArea = getAdvisor(diagnosticAdvisorId) ?? advisors[0];
   const score = quizFinished ? Math.round((quizAnswers.filter(Boolean).length / diagnosticArea.questions.length) * 100) : 0;
   const scoreContext = useMemo(() => maturity(score), [score]);
+  const diagnosticNeedsRetry = quizAnswers.length === diagnosticArea.questions.length && !quizFinished;
+  const alertMessage = view === 'diagnostico' ? diagnosticNotice : view === 'contato' ? contactNotice : '';
 
   useEffect(() => {
     const timer = window.setInterval(() => setPhraseIndex((current) => (current + 1) % heroPhrases.length), 12000);
@@ -61,11 +72,17 @@ export function AdvisorPlatform() {
 
   function navigate(nextView: ViewName) {
     setView(nextView);
-    setAlertMessage('');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function startDiagnostic(id: string) {
+    if (diagnosticInFlight.current || diagnosticNeedsRetry) {
+      navigate('diagnostico');
+      return;
+    }
+    diagnosticKey.current = null;
+    answeredStep.current = -1;
+    setDiagnosticNotice('');
     setDiagnosticAdvisorId(id);
     setQuizStep(0);
     setQuizAnswers([]);
@@ -79,31 +96,58 @@ export function AdvisorPlatform() {
     const name = leadName.trim();
     const email = leadEmail.trim();
     if (!name || !isEmail(email)) {
-      setAlertMessage(!name ? 'Informe seu nome para iniciar o diagnóstico.' : 'Informe um e-mail válido para iniciar o diagnóstico.');
+      setDiagnosticNotice(!name ? 'Informe seu nome para iniciar o diagnóstico.' : 'Informe um e-mail válido para iniciar o diagnóstico.');
       return;
     }
     setLeadName(name);
     setLeadEmail(email);
-    setAlertMessage('');
+    setDiagnosticNotice('');
     setDiagnosticStarted(true);
   }
 
-  async function answerQuestion(answer: boolean) {
+  function answerQuestion(answer: boolean, event: React.MouseEvent<HTMLButtonElement>) {
+    const pointerType = (event.nativeEvent as PointerEvent).pointerType;
+    const mouseClick = pointerType ? pointerType === 'mouse' : !window.matchMedia('(pointer: coarse)').matches;
+    if ((mouseClick && event.detail > 1) || answeredStep.current === quizStep) return;
+    answeredStep.current = quizStep;
     const nextAnswers = [...quizAnswers, answer];
     setQuizAnswers(nextAnswers);
-    if (quizStep + 1 < diagnosticArea.questions.length) {
-      setQuizStep((current) => current + 1);
+    if (nextAnswers.length < diagnosticArea.questions.length) {
+      setQuizStep(nextAnswers.length);
       return;
     }
-    setQuizFinished(true);
-    const finalScore = Math.round((nextAnswers.filter(Boolean).length / diagnosticArea.questions.length) * 100);
-    await fetch('/api/leads', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: leadName, email: leadEmail, whatsapp: leadWhatsapp, company: leadCompany, agentId: diagnosticArea.id, score: finalScore, answers: nextAnswers, source: 'diagnostico_consultoria' })
-    }).catch(() => null);
+    void saveDiagnostic(nextAnswers);
+  }
+
+  async function saveDiagnostic(answers: boolean[]) {
+    if (diagnosticInFlight.current) return;
+    diagnosticInFlight.current = true;
+    setDiagnosticBusy(true);
+    setDiagnosticNotice('');
+    try {
+      diagnosticKey.current ??= crypto.randomUUID();
+      const confirmation = await submitSiteLead('/api/leads', diagnosticKey.current, {
+        name: leadName, email: leadEmail, whatsapp: leadWhatsapp, company: leadCompany,
+        agentId: diagnosticArea.id, answers
+      });
+      setQuizFinished(true);
+      if (!confirmation.emailSent) {
+        setDiagnosticNotice('Diagnóstico registrado. A notificação por e-mail ainda não foi confirmada.');
+      }
+    } catch (error) {
+      setDiagnosticNotice(error instanceof LeadSubmissionError ? error.message : 'Não foi possível confirmar o diagnóstico. Tente novamente.');
+    } finally {
+      diagnosticInFlight.current = false;
+      setDiagnosticBusy(false);
+    }
   }
 
   function requestPersonalAnalysis() {
+    if (contactKey.current || contactInFlight.current) {
+      navigate('contato');
+      return;
+    }
+    setContactNotice('');
     setContact({
       name: leadName, email: leadEmail, whatsapp: leadWhatsapp, company: leadCompany,
       subject: `Análise personalizada — ${diagnosticArea.title}`,
@@ -114,19 +158,30 @@ export function AdvisorPlatform() {
 
   async function submitContact(event: React.FormEvent) {
     event.preventDefault();
-    if (isBusy) return;
-    setIsBusy(true);
-    setAlertMessage('');
+    if (contactInFlight.current) return;
+    if (!isEmail(contact.email.trim())) {
+      setContactNotice('Informe um e-mail válido.');
+      return;
+    }
+    contactInFlight.current = true;
+    setContactBusy(true);
+    setContactNotice('');
     try {
-      const response = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(contact) });
-      const json = await response.json().catch(() => null);
-      if (!response.ok || !json?.ok) throw new Error(json?.error || 'Não foi possível enviar sua mensagem.');
+      contactKey.current ??= crypto.randomUUID();
+      const confirmation = await submitSiteLead('/api/contact', contactKey.current, contact);
+      contactKey.current = null;
+      setContactNeedsRetry(false);
       setContact(emptyContact);
-      setAlertMessage('Mensagem enviada. Vou analisar seu contexto e retornar pelo e-mail ou WhatsApp informado.');
+      setContactNotice(confirmation.emailSent
+        ? 'Mensagem enviada. Vou analisar seu contexto e retornar pelo e-mail ou WhatsApp informado.'
+        : 'Mensagem registrada. A notificação por e-mail ainda não foi confirmada.');
     } catch (error) {
-      setAlertMessage(error instanceof Error ? error.message : 'Não foi possível enviar sua mensagem.');
+      if (error instanceof LeadSubmissionError && error.validationError) contactKey.current = null;
+      setContactNeedsRetry(Boolean(contactKey.current));
+      setContactNotice(error instanceof LeadSubmissionError ? error.message : 'Não foi possível confirmar o registro. Tente novamente.');
     } finally {
-      setIsBusy(false);
+      contactInFlight.current = false;
+      setContactBusy(false);
     }
   }
 
@@ -151,7 +206,7 @@ export function AdvisorPlatform() {
         </div>
       </nav>
 
-      {alertMessage && <div className="mx-auto mt-4 max-w-4xl border border-brand-gold/20 bg-brand-gold/[0.07] px-4 py-3 text-sm font-light text-brand-ivory">{alertMessage}</div>}
+      {alertMessage && <div role="status" className="mx-auto mt-4 max-w-4xl border border-brand-gold/20 bg-brand-gold/[0.07] px-4 py-3 text-sm font-light text-brand-ivory">{alertMessage}</div>}
 
       {view === 'inicio' && <>
         <section className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:px-10 lg:py-24">
@@ -200,12 +255,14 @@ export function AdvisorPlatform() {
         <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-brand-gold">Diagnóstico inicial gratuito</p><h1 className="mt-4 text-3xl font-extralight text-brand-ivory">{diagnosticArea.title}</h1><p className="mt-3 text-sm font-light text-brand-muted">{diagnosticArea.desc}</p>
         {!diagnosticStarted ? <form onSubmit={submitDiagnostic} className="mt-9 grid gap-4 border border-brand-ivory/[0.06] bg-brand-panel/60 p-7 sm:grid-cols-2"><div className="mb-2 sm:col-span-2"><h2 className="font-normal text-brand-ivory">Antes de começar</h2><p className="mt-2 text-sm font-light leading-relaxed text-brand-muted">Informe seus dados para relacionarmos o resultado ao contexto da sua empresa.</p></div><input required placeholder="Seu nome *" value={leadName} onChange={(e) => setLeadName(e.target.value)} className={fieldClass} /><input required type="email" maxLength={180} placeholder="Seu e-mail *" value={leadEmail} onChange={(e) => setLeadEmail(e.target.value)} className={fieldClass} /><input placeholder="WhatsApp" value={leadWhatsapp} onChange={(e) => setLeadWhatsapp(e.target.value)} className={fieldClass} /><input placeholder="Empresa ou negócio" value={leadCompany} onChange={(e) => setLeadCompany(e.target.value)} className={fieldClass} /><button type="submit" className={`${primaryButtonClass} py-3 sm:col-span-2`}>Iniciar diagnóstico</button></form>
         : quizFinished ? <div className="mt-9 border border-brand-ivory/[0.06] bg-brand-panel/60 p-8"><p className="text-[11px] font-medium uppercase tracking-[0.18em] text-brand-muted/90">Resultado inicial</p><div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:gap-5"><span className="text-6xl font-extralight text-brand-gold">{score}%</span><span className="pb-2 text-lg font-light text-brand-ivory">{scoreContext.label}</span></div><p className="mt-6 text-sm font-light leading-relaxed text-brand-ivory/85">{scoreContext.text}</p><div className="mt-7 border-l border-brand-gold/60 bg-brand-night/70 p-4 text-sm font-light leading-relaxed text-brand-muted">Este resultado é uma triagem inicial. Uma recomendação segura depende de contexto, dados e entendimento das prioridades do negócio.</div><div className="mt-8 flex flex-col gap-3 sm:flex-row"><button onClick={requestPersonalAnalysis} className={`${primaryButtonClass} px-6 py-3`}>Quero uma análise personalizada</button><button onClick={() => navigate('areas')} className={buttonClass}>Avaliar outra área</button></div></div>
-        : <div className="mt-9 border border-brand-ivory/[0.06] bg-brand-panel/60 p-8"><div className="flex justify-between gap-4 text-[10px] font-medium uppercase tracking-[0.16em] text-brand-muted/90"><span>{diagnosticArea.title}</span><span>{quizStep + 1} de {diagnosticArea.questions.length}</span></div><div className="mt-6 h-px bg-brand-line"><div className="h-px bg-brand-gold transition-all" style={{ width: `${((quizStep + 1) / diagnosticArea.questions.length) * 100}%` }} /></div><p className="mt-8 min-h-20 text-xl font-extralight leading-relaxed text-brand-ivory">{diagnosticArea.questions[quizStep]}</p><div className="mt-8 grid grid-cols-2 gap-4"><button onClick={() => answerQuestion(true)} className={`${primaryButtonClass} py-3`}>Sim</button><button onClick={() => answerQuestion(false)} className="border border-brand-ivory/10 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-brand-ivory hover:bg-brand-ivory/[0.04]">Não</button></div></div>}
+        : <div className="mt-9 border border-brand-ivory/[0.06] bg-brand-panel/60 p-8"><div className="flex justify-between gap-4 text-[10px] font-medium uppercase tracking-[0.16em] text-brand-muted/90"><span>{diagnosticArea.title}</span><span>{quizStep + 1} de {diagnosticArea.questions.length}</span></div><div className="mt-6 h-px bg-brand-line"><div className="h-px bg-brand-gold transition-all" style={{ width: `${((quizStep + 1) / diagnosticArea.questions.length) * 100}%` }} /></div><p className="mt-8 min-h-20 text-xl font-extralight leading-relaxed text-brand-ivory">{diagnosticArea.questions[quizStep]}</p>{diagnosticNeedsRetry
+          ? <button disabled={diagnosticBusy} onClick={() => void saveDiagnostic(quizAnswers)} className={`${primaryButtonClass} mt-8 px-6 py-3 disabled:opacity-60`}>{diagnosticBusy ? 'Registrando diagnóstico...' : 'Tentar novamente'}</button>
+          : <div key={quizStep} className="mt-8 grid grid-cols-2 gap-4"><button onClick={(event) => answerQuestion(true, event)} className={`${primaryButtonClass} py-3`}>Sim</button><button onClick={(event) => answerQuestion(false, event)} className="border border-brand-ivory/10 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-brand-ivory hover:bg-brand-ivory/[0.04]">Não</button></div>}</div>}
       </section>}
 
       {view === 'contato' && <section className="mx-auto grid max-w-5xl gap-12 px-6 py-14 lg:grid-cols-[0.8fr_1.2fr]">
         <div><Mail className="h-7 w-7 stroke-[1.25] text-brand-gold" /><p className="mt-7 text-[11px] font-medium uppercase tracking-[0.22em] text-brand-gold">Contato direto</p><h1 className="mt-4 text-3xl font-extralight text-brand-ivory">Vamos conversar sobre a sua empresa?</h1><p className="mt-6 text-sm font-light leading-relaxed text-brand-muted">Descreva brevemente o desafio. A mensagem será encaminhada diretamente para mim e eu retornarei pelos dados informados.</p><p className="mt-8 text-sm font-normal text-brand-ivory">Mateus Chaves Marques</p><p className="mt-2 text-sm font-light text-brand-muted">Consultor em gestão, suprimentos e logística</p><p className="mt-1 text-sm font-light text-brand-muted">CRA-CE 10732</p></div>
-        <form onSubmit={submitContact} className="grid gap-4 border border-brand-ivory/[0.06] bg-brand-panel/60 p-7 sm:grid-cols-2"><input required placeholder="Seu nome *" value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} className={fieldClass} /><input required type="email" placeholder="Seu e-mail *" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} className={fieldClass} /><input placeholder="WhatsApp" value={contact.whatsapp} onChange={(e) => setContact({ ...contact, whatsapp: e.target.value })} className={fieldClass} /><input placeholder="Empresa ou negócio" value={contact.company} onChange={(e) => setContact({ ...contact, company: e.target.value })} className={fieldClass} /><input required placeholder="Assunto *" value={contact.subject} onChange={(e) => setContact({ ...contact, subject: e.target.value })} className={`${fieldClass} sm:col-span-2`} /><textarea required placeholder="Conte um pouco sobre o desafio da empresa *" value={contact.message} onChange={(e) => setContact({ ...contact, message: e.target.value })} className={`${fieldClass} min-h-36 sm:col-span-2`} /><button disabled={isBusy} className={`${primaryButtonClass} py-3 disabled:opacity-60 sm:col-span-2`}>{isBusy ? 'Enviando...' : 'Enviar para Mateus'}</button></form>
+        <form onSubmit={submitContact} className="grid gap-4 border border-brand-ivory/[0.06] bg-brand-panel/60 p-7 sm:grid-cols-2"><fieldset disabled={contactBusy || contactNeedsRetry} className="contents"><input required placeholder="Seu nome *" value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} className={fieldClass} /><input required type="email" placeholder="Seu e-mail *" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} className={fieldClass} /><input placeholder="WhatsApp" value={contact.whatsapp} onChange={(e) => setContact({ ...contact, whatsapp: e.target.value })} className={fieldClass} /><input placeholder="Empresa ou negócio" value={contact.company} onChange={(e) => setContact({ ...contact, company: e.target.value })} className={fieldClass} /><input required placeholder="Assunto *" value={contact.subject} onChange={(e) => setContact({ ...contact, subject: e.target.value })} className={`${fieldClass} sm:col-span-2`} /><textarea required placeholder="Conte um pouco sobre o desafio da empresa *" value={contact.message} onChange={(e) => setContact({ ...contact, message: e.target.value })} className={`${fieldClass} min-h-36 sm:col-span-2`} /></fieldset><button disabled={contactBusy} className={`${primaryButtonClass} py-3 disabled:opacity-60 sm:col-span-2`}>{contactBusy ? 'Enviando...' : contactNeedsRetry ? 'Tentar novamente' : 'Enviar para Mateus'}</button></form>
       </section>}
 
       <footer className="mt-10 border-t border-brand-ivory/[0.05] px-6 py-9 text-center text-xs font-light text-brand-muted/90"><p className="font-medium uppercase tracking-[0.16em] text-brand-ivory/85">Marques Consultoria Estratégica</p><p className="mt-3">Gestão, finanças, operações e crescimento para pequenas e médias empresas.</p></footer>

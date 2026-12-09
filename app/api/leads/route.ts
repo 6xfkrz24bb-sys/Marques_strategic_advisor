@@ -1,8 +1,8 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { createAdminClient } from '@/lib/supabase/admin';
-import { cleanString, isEmail, optionalString, safeArray } from '@/lib/api-validation';
-import { badRequest, serverError } from '@/lib/http';
-import { notifyMateus } from '@/lib/email-notification';
+import { NextRequest } from 'next/server';
+import { cleanString, isEmail, optionalString } from '@/lib/api-validation';
+import { getAdvisor } from '@/lib/advisors';
+import { badRequest } from '@/lib/http';
+import { captureLead } from '@/lib/lead-capture';
 
 export async function POST(request: NextRequest) {
   const body = await request.json().catch(() => null);
@@ -11,34 +11,22 @@ export async function POST(request: NextRequest) {
   if (!name || !email) return badRequest('Nome e e-mail são obrigatórios.');
   if (!isEmail(email)) return badRequest('Informe um e-mail válido.');
 
-  const supabase = createAdminClient();
-  const { data, error } = await supabase
-    .from('leads')
-    .insert({
-      name,
-      email,
-      whatsapp: optionalString(body?.whatsapp, 60),
-      company: optionalString(body?.company, 160),
-      agent_id: optionalString(body?.agentId, 80),
-      score: Number.isFinite(body?.score) ? Math.max(0, Math.min(100, Number(body.score))) : null,
-      answers: safeArray(body?.answers, 100),
-      source: cleanString(body?.source, 60) || 'diagnostic',
-      status: 'new'
-    })
-    .select('id')
-    .single();
+  const area = getAdvisor(cleanString(body?.agentId, 80));
+  const answers: unknown = body?.answers;
+  if (!area || !Array.isArray(answers) || answers.length !== area.questions.length
+    || !answers.every((answer) => typeof answer === 'boolean')) {
+    return badRequest('Responda a todas as perguntas do diagnóstico.');
+  }
 
-  if (error) return serverError();
-
+  const score = Math.round((answers.filter(Boolean).length / area.questions.length) * 100);
   const company = optionalString(body?.company, 160);
   const whatsapp = optionalString(body?.whatsapp, 60);
-  const area = optionalString(body?.agentId, 80);
-  const score = Number.isFinite(body?.score) ? Math.max(0, Math.min(100, Number(body.score))) : null;
-  const emailSent = await notifyMateus({
+
+  return captureLead(request, {
+    name, email, whatsapp, company, agent_id: area.id, score, answers, source: 'diagnostico_consultoria'
+  }, {
     subject: `Novo diagnóstico pelo site - ${company || name}`,
     title: 'Novo diagnóstico concluído',
-    fields: [['Nome', name], ['Empresa', company], ['E-mail', email], ['WhatsApp', whatsapp], ['Área', area], ['Resultado', score === null ? null : `${score}%`]]
-  }).catch(() => false);
-
-  return NextResponse.json({ ok: true, id: data.id, emailSent });
+    fields: [['Nome', name], ['Empresa', company], ['E-mail', email], ['WhatsApp', whatsapp], ['Área', area.id], ['Resultado', `${score}%`]]
+  });
 }
