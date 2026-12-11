@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import {
   BadgeDollarSign, BarChart3, Boxes, BriefcaseBusiness, Calculator, CheckCircle2,
   ClipboardList, Cpu, CreditCard, Crown, Mail, Megaphone, Scale, ShieldCheck, Sparkles, Target,
@@ -21,12 +21,13 @@ const primaryButtonClass = `${goldButtonClass} border-brand-rim bg-brand-button 
 const outlineButtonClass = `${goldButtonClass} border-brand-rim hover:bg-brand-button`;
 const buttonClass = `${outlineButtonClass} px-6 py-3 text-[11px] font-medium uppercase tracking-[0.16em]`;
 
-const heroPhrases = [
-  'Sua empresa cresceu, mas a gestão ainda depende demais do improviso?',
-  'A margem está apertada e ninguém consegue mostrar exatamente onde o resultado se perde?',
-  'Falta tempo, método ou indicadores para transformar problemas em decisões?',
-  'Um olhar externo pode revelar riscos e oportunidades que a rotina deixou invisíveis.'
+const stockExample = [
+  { item: 'Embalagem M', signal: 'Sem venda há 75 dias', action: 'Rever novas compras' },
+  { item: 'Embalagem G', signal: 'Estoque para 8 dias', action: 'Priorizar reposição' },
+  { item: 'Fita adesiva', signal: 'Estoque para 24 dias', action: 'Acompanhar' },
 ];
+const stockSubject = 'Interesse no Raio-X de Estoque';
+const stockDefaultMessage = 'Quero saber como funciona o Raio-X de Estoque para minha empresa.';
 
 function maturity(score: number) {
   if (score < 40) return { label: 'Nível crítico', text: 'Há fragilidades importantes que podem afetar caixa, margem ou continuidade. A prioridade é organizar controles básicos e atacar os riscos mais urgentes.' };
@@ -37,7 +38,7 @@ function maturity(score: number) {
 
 export function AdvisorPlatform() {
   const [view, setView] = useState<ViewName>('inicio');
-  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [stockContact, setStockContact] = useState(false);
   const [diagnosticAdvisorId, setDiagnosticAdvisorId] = useState('ceo');
   const [quizStep, setQuizStep] = useState(0);
   const [quizAnswers, setQuizAnswers] = useState<boolean[]>([]);
@@ -64,11 +65,6 @@ export function AdvisorPlatform() {
   const scoreContext = useMemo(() => maturity(score), [score]);
   const diagnosticNeedsRetry = quizAnswers.length === diagnosticArea.questions.length && !quizFinished;
   const alertMessage = view === 'diagnostico' ? diagnosticNotice : view === 'contato' ? contactNotice : '';
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setPhraseIndex((current) => (current + 1) % heroPhrases.length), 12000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   function navigate(nextView: ViewName) {
     setView(nextView);
@@ -142,12 +138,22 @@ export function AdvisorPlatform() {
     }
   }
 
+  function openContact(forStock: boolean) {
+    if (!contactKey.current && !contactInFlight.current && forStock !== stockContact) {
+      setContact((previous) => ({ ...emptyContact, name: previous.name, email: previous.email }));
+      setContactNotice('');
+      setStockContact(forStock);
+    }
+    navigate('contato');
+  }
+
   function requestPersonalAnalysis() {
     if (contactKey.current || contactInFlight.current) {
       navigate('contato');
       return;
     }
     setContactNotice('');
+    setStockContact(false);
     setContact({
       name: leadName, email: leadEmail, whatsapp: leadWhatsapp, company: leadCompany,
       subject: `Análise personalizada — ${diagnosticArea.title}`,
@@ -168,7 +174,10 @@ export function AdvisorPlatform() {
     setContactNotice('');
     try {
       contactKey.current ??= crypto.randomUUID();
-      const confirmation = await submitSiteLead('/api/contact', contactKey.current, contact);
+      const payload = stockContact
+        ? { ...contact, subject: stockSubject, message: contact.message.trim() || stockDefaultMessage }
+        : contact;
+      const confirmation = await submitSiteLead('/api/contact', contactKey.current, payload);
       contactKey.current = null;
       setContactNeedsRetry(false);
       setContact(emptyContact);
@@ -201,7 +210,7 @@ export function AdvisorPlatform() {
           <div className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.16em] text-brand-muted sm:gap-6">
             <button onClick={() => navigate('areas')} className="hidden hover:text-brand-gold sm:block">Áreas de atuação</button>
             <button onClick={() => startDiagnostic('ceo')} className="hover:text-brand-gold">Diagnóstico</button>
-            <button onClick={() => navigate('contato')} className={`${outlineButtonClass} px-3 py-2`}>Fale comigo</button>
+            <button onClick={() => openContact(false)} className={`${outlineButtonClass} px-3 py-2`}>Fale comigo</button>
           </div>
         </div>
       </nav>
@@ -209,28 +218,30 @@ export function AdvisorPlatform() {
       {alertMessage && <div role="status" className="mx-auto mt-4 max-w-4xl border border-brand-gold/20 bg-brand-gold/[0.07] px-4 py-3 text-sm font-light text-brand-ivory">{alertMessage}</div>}
 
       {view === 'inicio' && <>
-        <section className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:px-10 lg:py-24">
+        <section id="raio-x-estoque" className="mx-auto grid max-w-7xl scroll-mt-28 items-center gap-10 px-6 py-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:px-10 lg:py-24">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-brand-gold">Consultoria para pequenas e médias empresas</p>
-            <h1 className="mt-6 max-w-4xl text-4xl font-extralight leading-[1.12] text-brand-ivory md:text-6xl">Decisões melhores para uma empresa mais <span className="font-light text-brand-gold">rentável, organizada e preparada.</span></h1>
-            <p className="mt-7 min-h-14 max-w-2xl text-base font-light leading-relaxed text-brand-muted md:text-lg">{heroPhrases[phraseIndex]}</p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <button onClick={() => startDiagnostic('ceo')} className={`${primaryButtonClass} px-7 py-4`}>Fazer diagnóstico gratuito</button>
-              <button onClick={() => navigate('contato')} className="border border-brand-ivory/10 px-7 py-4 text-[11px] font-medium uppercase tracking-[0.16em] text-brand-ivory hover:bg-brand-ivory/[0.04]">Conversar sobre minha empresa</button>
+            <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-brand-gold">Raio-X de Estoque para pequenos distribuidores</p>
+            <h1 className="mt-6 max-w-4xl text-4xl font-extralight leading-[1.12] text-brand-ivory md:text-6xl">Descubra quanto dinheiro está parado no seu estoque <span className="font-light text-brand-gold">e o que comprar primeiro.</span></h1>
+            <p className="mt-6 max-w-2xl text-base font-light leading-relaxed text-brand-muted md:text-lg">Envie uma planilha simples e receba uma análise em Excel com o valor do estoque parado, as prioridades de reposição e três ações para decidir o que fazer primeiro.</p>
+            <p className="mt-4 text-sm font-light leading-relaxed text-brand-muted">Até 200 itens. Entrega em até 5 dias úteis após o recebimento da base completa.</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <button onClick={() => openContact(true)} className={`${primaryButtonClass} px-6 py-4`}>Quero avaliar meu estoque</button>
+              <button onClick={() => navigate('areas')} className={buttonClass}>Ver diagnósticos gratuitos</button>
             </div>
           </div>
-          <div className="border border-brand-gold/25 bg-brand-panel/80 p-8 shadow-2xl shadow-black/10">
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-brand-gold">Como funciona</p>
-            <div className="mt-7 space-y-7">
-              {[
-                ['01', 'Diagnóstico inicial', 'Responda perguntas objetivas sobre uma área da empresa e veja uma leitura imediata do nível de maturidade.'],
-                ['02', 'Análise do contexto', 'Se quiser aprofundar, envie a situação da empresa para uma avaliação profissional e confidencial.'],
-                ['03', 'Plano de ação', 'Estruturamos prioridades, indicadores e ações práticas de acordo com a realidade do negócio.']
-              ].map(([number, title, text]) => <div key={number} className="grid grid-cols-[36px_1fr] gap-4 border-b border-brand-ivory/[0.05] pb-6 last:border-0 last:pb-0">
-                <span className="font-light text-brand-gold">{number}</span><div><h2 className="font-normal text-brand-ivory">{title}</h2><p className="mt-2 text-sm font-light leading-relaxed text-brand-muted">{text}</p></div>
-              </div>)}
-            </div>
-          </div>
+          <aside aria-labelledby="stock-example-title" className="min-w-0 border border-brand-gold/25 bg-brand-panel/80 p-5 shadow-2xl shadow-black/10 sm:p-8">
+            <p className="text-[11px] font-medium uppercase tracking-[0.20em] text-brand-gold">Exemplo fictício</p>
+            <h2 id="stock-example-title" className="mt-3 text-2xl font-extralight text-brand-ivory">Veja como fica a análise</h2>
+            <p className="mt-5 text-xl font-light text-brand-gold">R$ 1.920 em estoque sem venda recente</p>
+            <ul className="mt-4 divide-y divide-brand-ivory/[0.08]">
+              {stockExample.map(({ item, signal, action }) => <li key={item} className="grid gap-1 py-3 text-sm md:grid-cols-[0.75fr_1fr] md:gap-x-4">
+                <span className="font-medium text-brand-ivory">{item}</span>
+                <span className="text-brand-muted">{signal}</span>
+                <span className="text-xs text-brand-gold md:col-start-2">{action}</span>
+              </li>)}
+            </ul>
+            <p className="mt-4 text-xs font-light leading-relaxed text-brand-muted">Dados simulados para mostrar o formato da entrega, sem promessa de economia.</p>
+          </aside>
         </section>
 
         <section className="border-y border-brand-ivory/[0.05] bg-brand-panel/40"><div className="mx-auto grid max-w-7xl gap-4 px-6 py-12 md:grid-cols-3 lg:px-10">
@@ -261,8 +272,10 @@ export function AdvisorPlatform() {
       </section>}
 
       {view === 'contato' && <section className="mx-auto grid max-w-5xl gap-12 px-6 py-14 lg:grid-cols-[0.8fr_1.2fr]">
-        <div><Mail className="h-7 w-7 stroke-[1.25] text-brand-gold" /><p className="mt-7 text-[11px] font-medium uppercase tracking-[0.22em] text-brand-gold">Contato direto</p><h1 className="mt-4 text-3xl font-extralight text-brand-ivory">Vamos conversar sobre a sua empresa?</h1><p className="mt-6 text-sm font-light leading-relaxed text-brand-muted">Descreva brevemente o desafio. A mensagem será encaminhada diretamente para mim e eu retornarei pelos dados informados.</p><p className="mt-8 text-sm font-normal text-brand-ivory">Mateus Chaves Marques</p><p className="mt-2 text-sm font-light text-brand-muted">Consultor em gestão, suprimentos e logística</p><p className="mt-1 text-sm font-light text-brand-muted">CRA-CE 10732</p></div>
-        <form onSubmit={submitContact} className="grid gap-4 border border-brand-ivory/[0.06] bg-brand-panel/60 p-7 sm:grid-cols-2"><fieldset disabled={contactBusy || contactNeedsRetry} className="contents"><input required placeholder="Seu nome *" value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} className={fieldClass} /><input required type="email" placeholder="Seu e-mail *" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} className={fieldClass} /><input placeholder="WhatsApp" value={contact.whatsapp} onChange={(e) => setContact({ ...contact, whatsapp: e.target.value })} className={fieldClass} /><input placeholder="Empresa ou negócio" value={contact.company} onChange={(e) => setContact({ ...contact, company: e.target.value })} className={fieldClass} /><input required placeholder="Assunto *" value={contact.subject} onChange={(e) => setContact({ ...contact, subject: e.target.value })} className={`${fieldClass} sm:col-span-2`} /><textarea required placeholder="Conte um pouco sobre o desafio da empresa *" value={contact.message} onChange={(e) => setContact({ ...contact, message: e.target.value })} className={`${fieldClass} min-h-36 sm:col-span-2`} /></fieldset><button disabled={contactBusy} className={`${primaryButtonClass} py-3 disabled:opacity-60 sm:col-span-2`}>{contactBusy ? 'Enviando...' : contactNeedsRetry ? 'Tentar novamente' : 'Enviar para Mateus'}</button></form>
+        <div><Mail className="h-7 w-7 stroke-[1.25] text-brand-gold" /><p className="mt-7 text-[11px] font-medium uppercase tracking-[0.22em] text-brand-gold">{stockContact ? 'Raio-X de Estoque' : 'Contato direto'}</p><h1 className="mt-4 text-3xl font-extralight text-brand-ivory">{stockContact ? 'Vamos avaliar seu estoque?' : 'Vamos conversar sobre a sua empresa?'}</h1><p className="mt-6 text-sm font-light leading-relaxed text-brand-muted">{stockContact ? 'Deixe seu nome e e-mail. Eu retorno para alinhar o escopo e o valor antes de iniciar. Não é preciso anexar dados nesta etapa.' : 'Descreva brevemente o desafio. A mensagem será encaminhada diretamente para mim e eu retornarei pelos dados informados.'}</p><p className="mt-8 text-sm font-normal text-brand-ivory">Mateus Chaves Marques</p><p className="mt-2 text-sm font-light text-brand-muted">Consultor em gestão, suprimentos e logística</p><p className="mt-1 text-sm font-light text-brand-muted">CRA-CE 10732</p></div>
+        <form onSubmit={submitContact} className="grid gap-4 border border-brand-ivory/[0.06] bg-brand-panel/60 p-7 sm:grid-cols-2"><fieldset disabled={contactBusy || contactNeedsRetry} className="contents"><input required placeholder="Seu nome *" value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} className={fieldClass} /><input required type="email" placeholder="Seu e-mail *" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} className={fieldClass} />{stockContact
+          ? <textarea aria-label="Qual é o seu maior desafio com estoque? (opcional)" placeholder="Qual é o seu maior desafio com estoque? (opcional)" maxLength={1000} value={contact.message} onChange={(e) => setContact({ ...contact, message: e.target.value })} className={`${fieldClass} min-h-24 sm:col-span-2`} />
+          : <><input placeholder="WhatsApp" value={contact.whatsapp} onChange={(e) => setContact({ ...contact, whatsapp: e.target.value })} className={fieldClass} /><input placeholder="Empresa ou negócio" value={contact.company} onChange={(e) => setContact({ ...contact, company: e.target.value })} className={fieldClass} /><input required placeholder="Assunto *" value={contact.subject} onChange={(e) => setContact({ ...contact, subject: e.target.value })} className={`${fieldClass} sm:col-span-2`} /><textarea required placeholder="Conte um pouco sobre o desafio da empresa *" value={contact.message} onChange={(e) => setContact({ ...contact, message: e.target.value })} className={`${fieldClass} min-h-36 sm:col-span-2`} /></>}</fieldset><button disabled={contactBusy} className={`${primaryButtonClass} py-3 disabled:opacity-60 sm:col-span-2`}>{contactBusy ? 'Enviando...' : contactNeedsRetry ? 'Tentar novamente' : 'Enviar para Mateus'}</button></form>
       </section>}
 
       <footer className="mt-10 border-t border-brand-ivory/[0.05] px-6 py-9 text-center text-xs font-light text-brand-muted/90"><p className="font-medium uppercase tracking-[0.16em] text-brand-ivory/85">Marques Consultoria Estratégica</p><p className="mt-3">Gestão, finanças, operações e crescimento para pequenas e médias empresas.</p></footer>
