@@ -236,7 +236,7 @@ export function AdvisorPlatform() {
       <nav className="sticky top-0 z-40 border-b border-brand-ivory/[0.06] bg-brand-night/95 px-4 py-4 backdrop-blur md:px-10">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <button onClick={() => navigate('inicio')} className="flex items-center gap-2 text-left" aria-label="Ir para o início">
-            <TrendingUp className="h-5 w-5 stroke-[1.35] text-brand-gold" />
+            <TrendingUp className="h-5 w-5 stroke-[2.8] text-[#F59E0B]" />
             <span className="mce-signature text-brand-ivory">Marques Consultoria Estratégica</span>
           </button>
           <div className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.16em] text-brand-muted sm:gap-6">
