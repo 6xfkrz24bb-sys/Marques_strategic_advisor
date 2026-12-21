@@ -30,8 +30,10 @@ const apps=[
 const slugs=['estoque','fluxo-de-caixa','dre','precos','fornecedores']
 let tab=Math.max(0,slugs.indexOf(new URLSearchParams(location.search).get('analise'))),states=apps.map(a=>({rows:a[6],example:true,days:90,initial:5000})),parsed=[],limit=()=>tab?200:10
 const cols=()=>apps[tab][3].split('|')
-// Preencher somente após validar preço e entrega de cada produto na Kiwify.
-const offers={'estoque':'','fluxo-de-caixa':'','dre':'','precos':'','fornecedores':''}
+let offers={}
+fetch('/api/kiwify',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(data=>{
+ if(data&&slugs.every(s=>typeof data[s]==='string')){offers=data;shop()}
+}).catch(()=>{})
 function checkout(){
  const link=offers[slugs[tab]]
  return /^https:\/\/pay\.kiwify\.com\.br\/[a-zA-Z0-9_-]+$/.test(link)&&Object.values(offers).filter(x=>x===link).length===1?link:null
