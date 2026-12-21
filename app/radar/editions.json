@@ -1,0 +1,88 @@
+[
+  {
+    "date": "2026-12-21",
+    "title": "Diesel recua no Brasil, mas o petróleo fecha em alta",
+    "lead": "A média nacional do diesel caiu seis centavos por litro na semana. Já o Brent subiu nesta segunda-feira. Para negociar o frete de janeiro, o ponto de partida é a referência de combustível prevista no contrato.",
+    "data": [
+      [
+        "Diesel B S10",
+        "R$ 7,05/L",
+        "−0,84% na semana · Brasil",
+        "13 a 19 dez",
+        "ANP",
+        "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-51.pdf#page=6"
+      ],
+      [
+        "Brent · fevereiro",
+        "US$ 90,61",
+        "+0,7% no dia · barril",
+        "21 dez",
+        "WSJ",
+        "https://www.wsj.com/finance/commodities-futures/oil-rises-amid-concerns-over-supply-disruptions-in-middle-east-1890561c"
+      ],
+      [
+        "Dólar · PTAX venda",
+        "R$ 5,6759",
+        "−0,08% no dia",
+        "21 dez",
+        "FinanceBR",
+        "https://www.financebr.com/cotacao-hoje/USD"
+      ],
+      [
+        "Trigo · Paraná",
+        "R$ 1.599,31/t",
+        "+0,96% no dia · Cepea",
+        "Boletim de 20 dez",
+        "TC Online",
+        "https://tconline.com.br/preco-da-soja-sobe-a-r-16559-em-paranagua-e-trigo-avanca-no-parana/"
+      ],
+      [
+        "Selic · meta",
+        "13,75%",
+        "ao ano",
+        "Desde 10 dez",
+        "BCB",
+        "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=46470&tipo=Comunicado"
+      ],
+      [
+        "IPCA",
+        "+0,36%",
+        "no mês · 4,82% em 12 meses",
+        "Nov 2026",
+        "IBGE",
+        "https://www.ibge.gov.br/indicadores/ipca"
+      ],
+      [
+        "IGP-M",
+        "+1,24%",
+        "no mês",
+        "Nov 2026",
+        "FGV",
+        "https://portal.fgv.br/noticias/igp-m-novembro-2026"
+      ],
+      [
+        "PIB 2027 · projeção",
+        "+0,60%",
+        "Mediana do Focus · crescimento",
+        "21 dez",
+        "Agência Brasil",
+        "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mercado-aumenta-expectativa-de-inflacao-em-2027-mas-reduz-de-juros"
+      ]
+    ],
+    "actions": [
+      [
+        "Transporte",
+        "Em uma operação que consome 10 mil litros por mês, a queda de R$ 0,06 por litro representaria R$ 600 de economia se chegasse integralmente à bomba local. Compare as notas de abastecimento com a semana anterior antes de rever a tarifa."
+      ],
+      [
+        "Compras",
+        "Em uma compra de US$ 10 mil, a diferença entre a PTAX de sexta e a de hoje equivale a R$ 48 a menos, sem tarifas. Peça a taxa efetiva do banco para conferir se a economia se mantém."
+      ],
+      [
+        "Caixa e preços",
+        "O Focus aponta inflação de 5,38% para 2027, ante 5,32% na semana anterior. Simule o efeito de custos maiores com volume de vendas estável e identifique quais produtos perdem margem primeiro."
+      ]
+    ],
+    "freight": "Para uma cotação rodoviária, confira o piso aplicável na ANTT e a data-base do INCT-L ou INCT-F prevista no contrato. Na comparação com a cabotagem, inclua coleta, despesas portuárias, entrega e custo do estoque em trânsito. Sem novas séries verificadas para esses itens nesta edição."
+  }
+]

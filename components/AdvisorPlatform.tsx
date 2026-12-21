@@ -250,6 +250,7 @@ export function AdvisorPlatform() {
       {alertMessage && <div role="status" className="mx-auto mt-4 max-w-4xl border border-brand-gold/20 bg-brand-gold/[0.07] px-4 py-3 text-sm font-light text-brand-ivory">{alertMessage}</div>}
 
       {view === 'inicio' && <>
+        <div className="mx-auto max-w-7xl px-6 pt-6 lg:px-10"><a href="/radar" className="flex flex-wrap items-center justify-between gap-3 border-l-2 border-brand-gold bg-brand-panel px-5 py-4 text-sm hover:bg-white/5"><span className="text-brand-ivory"><strong className="text-brand-gold">MCE Insights</strong>　Radar Econômico · Todos os dias às 18h</span><span className="text-brand-gold">Ver o relatório mais recente →</span></a></div>
         <section className="mx-auto max-w-7xl px-6 pb-8 pt-12 lg:px-10 lg:pt-16">
           <p className="text-[11px] uppercase tracking-[.2em] text-brand-gold">Ferramentas gratuitas</p>
           <h1 className="mt-4 text-4xl font-extralight text-brand-ivory md:text-5xl">O que você quer analisar?</h1>
