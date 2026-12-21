@@ -36,3 +36,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+.mce-signature { font: 400 19px/1.2 Georgia, "Times New Roman", serif; letter-spacing: .012em; text-transform: none; }
+@media (max-width: 639px) { .mce-signature { font-size: 16px; } }

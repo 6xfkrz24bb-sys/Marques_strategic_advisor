@@ -207,7 +207,7 @@ export function AdvisorPlatform() {
       setReportFile(null);
       setContact(emptyContact);
       setContactNotice(confirmation.emailSent
-        ? 'Mensagem enviada. Vou analisar seu contexto e retornar pelo e-mail ou WhatsApp informado.'
+        ? 'Mensagem enviada. A MCE entrará em contato pelo e-mail ou WhatsApp informado.'
         : 'Mensagem registrada. A notificação por e-mail ainda não foi confirmada.');
     } catch (error) {
       if (error instanceof LeadSubmissionError && error.validationError) contactKey.current = null;
@@ -227,15 +227,15 @@ export function AdvisorPlatform() {
   return (
     <main className="min-h-screen consulting-page bg-brand-night text-brand-ivory">
       <nav className="sticky top-0 z-40 border-b border-brand-ivory/[0.06] bg-brand-night/95 px-4 py-4 backdrop-blur md:px-10">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <button onClick={() => navigate('inicio')} className="flex items-center gap-2 text-left" aria-label="Ir para o início">
             <TrendingUp className="h-5 w-5 stroke-[1.35] text-brand-gold" />
-            <span className="text-[11px] font-medium uppercase tracking-[0.19em] text-brand-ivory sm:text-xs">Marques Consultoria Estratégica</span>
+            <span className="mce-signature text-brand-ivory">Marques Consultoria Estratégica</span>
           </button>
           <div className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.16em] text-brand-muted sm:gap-6">
-            <button onClick={() => navigate('areas')} className="hidden hover:text-brand-gold sm:block">Áreas de atuação</button>
+            <button onClick={() => navigate('areas')} className="hidden hover:text-brand-gold md:block">Áreas de atuação</button>
             <button onClick={() => startDiagnostic('ceo')} className="hover:text-brand-gold">Diagnóstico</button>
-            <button onClick={() => openContact(false)} className={`${outlineButtonClass} px-3 py-2`}>Fale comigo</button>
+            <button onClick={() => openContact(false)} className={`${outlineButtonClass} px-3 py-2`}>Fale com a MCE</button>
           </div>
         </div>
       </nav>
@@ -298,7 +298,7 @@ export function AdvisorPlatform() {
       </section>}
 
       {view === 'contato' && <section className="mx-auto grid max-w-5xl gap-12 px-6 py-14 lg:grid-cols-[0.8fr_1.2fr]">
-        <div><Mail className="h-7 w-7 stroke-[1.25] text-brand-gold" /><p className="mt-7 text-[11px] font-medium uppercase tracking-[0.22em] text-brand-gold">{stockContact ? 'Raio-X de Estoque' : 'Contato direto'}</p><h1 className="mt-4 text-3xl font-extralight text-brand-ivory">{stockContact ? 'Vamos avaliar seu estoque?' : 'Vamos conversar sobre a sua empresa?'}</h1><p className="mt-6 text-sm font-light leading-relaxed text-brand-muted">{stockContact ? 'Deixe seu nome e e-mail. Eu retorno para alinhar o escopo e o valor antes de iniciar. Se preferir, anexe um relatório sem dados pessoais.' : 'Descreva brevemente o desafio. A mensagem será encaminhada diretamente para mim e eu retornarei pelos dados informados.'}</p><p className="mt-8 text-sm font-normal text-brand-ivory">Mateus Chaves Marques</p><p className="mt-2 text-sm font-light text-brand-muted">Consultor em gestão, suprimentos e logística</p><p className="mt-1 text-sm font-light text-brand-muted">CRA-CE 10732</p></div>
+        <div><Mail className="h-7 w-7 stroke-[1.25] text-brand-gold" /><p className="mt-7 text-[11px] font-medium uppercase tracking-[0.22em] text-brand-gold">{stockContact ? 'Raio-X de Estoque' : 'Contato direto'}</p><h1 className="mt-4 text-3xl font-extralight text-brand-ivory">{stockContact ? 'Vamos avaliar seu estoque?' : 'Vamos conversar sobre a sua empresa?'}</h1><p className="mt-6 text-sm font-light leading-relaxed text-brand-muted">{stockContact ? 'Deixe seu nome e e-mail. A MCE entrará em contato para combinar o escopo e o valor antes de iniciar a análise. Se preferir, anexe um relatório sem dados pessoais.' : 'Descreva brevemente o desafio. A MCE responderá pelo e-mail ou WhatsApp informado.'}</p><details className="mt-8 text-sm text-brand-muted"><summary className="cursor-pointer text-brand-gold">Responsável técnico</summary><p className="mt-2">Mateus Chaves Marques · CRA-CE 10732</p></details></div>
         <form onSubmit={submitContact} className="grid gap-4 border border-brand-ivory/[0.06] bg-brand-panel/60 p-7 sm:grid-cols-2"><fieldset disabled={contactBusy || contactNeedsRetry} className="contents"><input required placeholder="Seu nome *" value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} className={fieldClass} /><input required type="email" placeholder="Seu e-mail *" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} className={fieldClass} />{stockContact
           ? <textarea aria-label="Qual é o seu maior desafio com estoque? (opcional)" placeholder="Qual é o seu maior desafio com estoque? (opcional)" maxLength={1000} value={contact.message} onChange={(e) => setContact({ ...contact, message: e.target.value })} className={`${fieldClass} min-h-24 sm:col-span-2`} />
           : <><input placeholder="WhatsApp" value={contact.whatsapp} onChange={(e) => setContact({ ...contact, whatsapp: e.target.value })} className={fieldClass} /><input placeholder="Empresa ou negócio" value={contact.company} onChange={(e) => setContact({ ...contact, company: e.target.value })} className={fieldClass} /><input required placeholder="Assunto *" value={contact.subject} onChange={(e) => setContact({ ...contact, subject: e.target.value })} className={`${fieldClass} sm:col-span-2`} /><textarea required placeholder="Conte um pouco sobre o desafio da empresa *" value={contact.message} onChange={(e) => setContact({ ...contact, message: e.target.value })} className={`${fieldClass} min-h-36 sm:col-span-2`} /></>}
@@ -310,10 +310,10 @@ export function AdvisorPlatform() {
             {reportFile && <><p className="mt-3 break-all text-brand-ivory">{reportFile.name} · {Math.ceil(reportFile.size / 1000)} KB <button type="button" className="ml-2 text-brand-gold underline" onClick={() => setReportFile(null)}>Remover</button></p>
             <label className="mt-3 flex items-start gap-2"><input className="mt-1" type="checkbox" required />Autorizo o registro do arquivo junto à solicitação e seu envio por e-mail à Marques Consultoria Estratégica para análise.</label></>}
           </div>
-          </fieldset><button disabled={contactBusy} className={`${primaryButtonClass} py-3 disabled:opacity-60 sm:col-span-2`}>{contactBusy ? 'Enviando...' : contactNeedsRetry ? 'Tentar novamente' : 'Enviar para Mateus'}</button></form>
+          </fieldset><button disabled={contactBusy} className={`${primaryButtonClass} py-3 disabled:opacity-60 sm:col-span-2`}>{contactBusy ? 'Enviando...' : contactNeedsRetry ? 'Tentar novamente' : 'Enviar para a MCE'}</button></form>
       </section>}
 
-      <footer className="mt-10 border-t border-brand-ivory/[0.05] px-6 py-9 text-center text-xs font-light text-brand-muted/90"><p className="font-medium uppercase tracking-[0.16em] text-brand-ivory/85">Marques Consultoria Estratégica</p><p className="mt-3">Gestão, finanças, operações e crescimento para pequenas e médias empresas.</p></footer>
+      <footer className="mt-10 border-t border-brand-ivory/[0.05] px-6 py-9 text-center text-xs font-light text-brand-muted/90"><p className="mce-signature text-brand-ivory/85">Marques Consultoria Estratégica</p><p className="mt-3">Gestão, finanças, operações e crescimento para pequenas e médias empresas.</p></footer>
     </main>
   );
 }
