@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BadgeDollarSign, BarChart3, Boxes, BriefcaseBusiness, Calculator, CheckCircle2,
   ClipboardList, Cpu, CreditCard, Crown, Mail, Megaphone, Scale, ShieldCheck, Sparkles, Target,
@@ -138,6 +138,14 @@ export function AdvisorPlatform() {
     }
   }
 
+  useEffect(() => {
+    const destination = new URLSearchParams(window.location.search).get('contato');
+    if (destination === 'estoque' || destination === 'geral') {
+      setStockContact(destination === 'estoque');
+      setView('contato');
+    }
+  }, []);
+
   function openContact(forStock: boolean) {
     if (!contactKey.current && !contactInFlight.current && forStock !== stockContact) {
       setContact((previous) => ({ ...emptyContact, name: previous.name, email: previous.email }));
@@ -225,7 +233,8 @@ export function AdvisorPlatform() {
             <p className="mt-6 max-w-2xl text-base font-light leading-relaxed text-brand-muted md:text-lg">Envie uma planilha simples e receba uma análise em Excel com o valor do estoque parado, as prioridades de reposição e três ações para decidir o que fazer primeiro.</p>
             <p className="mt-4 text-sm font-light leading-relaxed text-brand-muted">Até 200 itens. Entrega em até 5 dias úteis após o recebimento da base completa.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <button onClick={() => openContact(true)} className={`${primaryButtonClass} px-6 py-4`}>Quero avaliar meu estoque</button>
+              <a href="/ferramentas.html" className={`${primaryButtonClass} px-6 py-4`}>Testar grátis e baixar Excel demo</a>
+              <button onClick={() => openContact(true)} className={`${outlineButtonClass} px-6 py-4`}>Quero avaliar meu estoque</button>
               <button onClick={() => navigate('areas')} className={buttonClass}>Ver diagnósticos gratuitos</button>
             </div>
           </div>
