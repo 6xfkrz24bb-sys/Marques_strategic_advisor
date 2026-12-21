@@ -7,6 +7,7 @@
 <header><a href="/" id="home" class="mce-signature"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17M16 7h6v6"/></svg><span>Marques Consultoria Estratégica</span></a><a href="/?contato=geral" id="top" target="_blank" rel="noopener">Fale com a MCE ↗</a></header>
 <main><div style="margin-top:18px;font-size:13px"><a href="/">← Página inicial</a> &nbsp; / &nbsp; Ferramentas de gestão</div><nav id="tabs" aria-label="Análises"></nav>
 <section class="row hero"><div><small>Ferramentas de gestão &nbsp; / &nbsp; Prévia</small><h1 id="title"></h1><p id="desc"></p></div><div class="actions"><button class="primary" id="load">Testar no navegador</button><a class="btn" id="xls" download="Marques_Raio_X_Demo.xlsx" href="/api/demo-estoque">↓ Baixar Excel demo</a><a class="btn gold" href="#consultoria">Quero consultoria</a></div></section>
+<section class="row card" aria-label="Planilha completa"><div><small>Excel completo · até 200 registros</small><h2 id="product"></h2><p>R$ 79,90 por planilha · pagamento único · uso permanente</p><p class="sub" id="hint">Vendas em preparação. A versão demo continua grátis.</p></div><div class="actions"><button id="buy" class="primary" disabled>Em breve</button><a id="resume" hidden>Consultar meu pedido</a></div></section>
 <div class="row" id="status"><div class="actions"><span class="pill" id="mode"></span><span class="sub" id="count"></span></div><button id="more">Editar dados</button></div>
 <section class="grid" id="metrics" aria-live="polite"></section>
 <section class="card"><div class="row"><h2 id="heading"></h2><button id="reset">Restaurar exemplo</button></div><div class="data"><table id="table"></table></div><p class="sub" id="note"></p></section>
@@ -29,7 +30,29 @@ const apps=[
 const slugs=['estoque','fluxo-de-caixa','dre','precos','fornecedores']
 let tab=Math.max(0,slugs.indexOf(new URLSearchParams(location.search).get('analise'))),states=apps.map(a=>({rows:a[6],example:true,days:90,initial:5000})),parsed=[],limit=()=>tab?200:10
 const cols=()=>apps[tab][3].split('|')
+let selling=false,busy=false
+function shop(){
+ el('product').textContent=apps[tab][1]
+ el('buy').disabled=!selling||busy
+ el('buy').textContent=busy?'Aguarde…':selling?'Comprar por R$ 79,90':'Em breve'
+ el('hint').textContent=selling?'Pagamento via Mercado Pago. Volte neste navegador para baixar em até 7 dias.':'Vendas em preparação. A versão demo continua grátis.'
+ el('resume').hidden=true
+ try{const id=localStorage.getItem('mce-order-'+slugs[tab]);if(id&&/^[a-f0-9-]{36}$/.test(id)){el('resume').href='/compra.html?pedido='+id;el('resume').hidden=false}}catch{}
+}
+fetch('/api/loja',{cache:'no-store'}).then(r=>r.json()).then(x=>{selling=x.enabled===true;shop()}).catch(()=>{})
+el('buy').onclick=async()=>{
+ if(!selling||busy)return
+ const sku=slugs[tab];busy=true;shop()
+ try{
+ const r=await fetch('/api/loja?sku='+sku,{method:'POST'}),out=await r.json()
+ if(!r.ok||!out.url)throw Error()
+ try{localStorage.setItem('mce-order-'+sku,out.id)}catch{}
+ location.assign(out.url)
+ }catch{busy=false;shop();el('hint').textContent='Não foi possível abrir o pagamento. Tente novamente mais tarde.'}
+}
+window.addEventListener('pageshow',()=>{busy=false;shop()})
 function render(){
+ shop()
  const url=new URL(location.href);url.searchParams.set('analise',slugs[tab]);history.replaceState(null,'',url)
  document.title=apps[tab][1]+' | Marques Consultoria Estratégica'
  const a=apps[tab],state=states[tab],r=state.rows

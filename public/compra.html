@@ -1,0 +1,25 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Seu pedido | MCE</title>
+<style>body{background:#0c1220;color:#f7f3ea;font:16px/1.6 system-ui;margin:12vh auto;padding:20px;max-width:640px}h1{font:34px Georgia}a,small{color:#dfbf80}a{display:inline-block;margin-right:16px}a[hidden]{display:none}#download{background:#dfbf80;color:#0c1220;padding:12px 18px;border-radius:8px;text-decoration:none}p{overflow-wrap:anywhere}</style>
+<small>Marques Consultoria Estratégica</small><h1 id="title">Verificando seu pedido</h1><p id="status" role="status">Aguarde a confirmação do Mercado Pago.</p><a hidden id="download">Baixar planilha completa</a><p id="ref"></p><a href="/?contato=geral">Fale com a MCE</a><a href="/ferramentas.html">Voltar às ferramentas</a>
+<script>
+const q=new URLSearchParams(location.search),id=q.get('pedido')||'',pay=q.get('payment_id')||'',get=s=>document.getElementById(s)
+let times=0
+async function check(){
+ try{
+ if(!/^[a-f0-9-]{36}$/.test(id))throw Error()
+ get('ref').textContent='Pedido '+id
+ const url='/api/loja?pedido='+id
+ const res=await fetch(url+(times===0&&/^\d+$/.test(pay)?'&payment_id='+pay:''),{cache:'no-store'})
+ if(!res.ok)throw Error()
+ const x=await res.json();get('title').textContent=x.title
+ if(x.status==='paid'){
+ get('status').textContent='Pagamento confirmado. O download começará automaticamente. Guarde o arquivo. O acesso por este navegador dura sete dias a partir do pedido.'
+ const a=get('download');a.href=url+'&download=1';a.hidden=false;a.click();return
+ }
+ if(x.status==='blocked')throw Error()
+ get('status').textContent='Pagamento ainda não confirmado. Se já pagou, não pague de novo. Reabra este pedido no mesmo navegador para conferir.'
+ if(++times<30)setTimeout(check,5000)
+ }catch{get('title').textContent='Pedido indisponível';get('status').textContent='Use o navegador em que iniciou a compra. Se já pagou, fale com a MCE e informe o número do pedido.'}
+}
+check()
+</script></html>
