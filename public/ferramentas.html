@@ -35,7 +35,7 @@ function render(){
  el('count').textContent=r.length+' de '+limit()+' registros'+(!tab?'  ·  '+state.days+' dias':'')
  el('reset').hidden=state.example
  el('ask').textContent=tab?'Quer discutir o resultado com um consultor?':'Quer avaliar até 200 produtos?'
- el('offer').textContent=tab?'Combine o escopo e o canal de envio com Mateus. Seu relatório não é enviado pelo simulador.':'Primeiro, alinhe escopo e valor com Mateus. Depois, envie a base pelo canal combinado. Você recebe o Excel e três ações em até cinco dias úteis após a entrega da base completa.'
+ el('offer').textContent=tab?'Anexe seu relatório no formulário se desejar. O simulador não envia arquivos automaticamente.':'Abra o formulário e, se quiser, anexe seu relatório. Mateus confirma escopo e valor antes de iniciar. Você recebe o Excel e três ações em até cinco dias úteis após a entrega da base completa.'
  el('contact').href='/?contato='+(tab?'geral':'estoque')
  let m,h,body,heading,note
  if(!tab){

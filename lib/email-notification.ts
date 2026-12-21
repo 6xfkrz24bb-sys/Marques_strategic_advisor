@@ -1,4 +1,5 @@
 export type Notification = {
+  attachment?: { filename: string; content: string; disposition: 'attachment' };
   subject: string;
   title: string;
   fields: Array<[string, string | number | null | undefined]>;
@@ -39,6 +40,7 @@ export async function notifyMateus(notification: Notification, leadId: string): 
       to: [{ email: adminEmail, name: 'Mateus Marques' }],
       subject: notification.subject,
       tags: [leadId],
+      ...(notification.attachment ? { attachments: [notification.attachment] } : {}),
       text,
       html
     })
