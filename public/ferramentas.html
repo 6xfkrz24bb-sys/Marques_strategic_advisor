@@ -34,7 +34,11 @@ function render(){
  document.title=apps[tab][1]+' | Marques Consultoria Estratégica'
  const a=apps[tab],state=states[tab],r=state.rows
  el('tabs').innerHTML=apps.map((x,i)=>'<button class="'+(i===tab?'active':'')+'" aria-pressed="'+(i===tab)+'" onclick="tab='+i+';render()">'+x[0]+'</button>').join('')
- el('tabs').querySelector('.active').scrollIntoView({block:'nearest',inline:'nearest'});el('title').textContent=a[1];el('desc').textContent=a[2];el('rules').textContent=a[5];el('xls').hidden=!!tab
+ el('tabs').querySelector('.active').scrollIntoView({block:'nearest',inline:'nearest'});el('title').textContent=a[1];el('desc').textContent=a[2];el('rules').textContent=a[5];const demoFile = ['Marques_Raio_X_Demo.xlsx', ...["MCE_Fluxo_de_Caixa_Demo.xlsx","MCE_DRE_Gerencial_Demo.xlsx","MCE_Formacao_de_Preco_Demo.xlsx","MCE_Fornecedores_Demo.xlsx"]][tab]
+ el('xls').href=tab?'/demos/'+demoFile:'/api/demo-estoque'
+ el('xls').download=demoFile
+ el('xls').setAttribute('aria-label','Baixar Excel demo de '+a[1]+' para até 10 registros')
+ if(tab) el('desc').textContent+=' A planilha Excel gratuita aceita até 10 registros e não expira.'
  el('mode').textContent=state.example?'Exemplo fictício':'Seus dados'
  el('count').textContent=r.length+' de '+limit()+' registros'+(!tab?'  ·  '+state.days+' dias':'')
  el('reset').hidden=state.example
