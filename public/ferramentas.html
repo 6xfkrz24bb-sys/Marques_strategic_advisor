@@ -26,12 +26,15 @@ const apps=[
 ['DRE','DRE gerencial','Descubra quais períodos perderam margem operacional.','Período|Receita líquida|Custo das vendas|Despesas operacionais','Uma linha por mês. Use valores positivos por competência.','Resultado operacional simplificado = receita líquida menos custos das vendas e despesas operacionais. A margem consolidada usa a receita líquida total. Não inclui resultado financeiro nem impostos sobre o lucro.',[['Janeiro',87000,56000,18000],['Fevereiro',76000,55000,22500],['Março',94500,56000,19000]]],
 ['Formação de preço','Formação de preço','Compare o preço atual com o necessário para atingir sua margem.','Produto|Custo unitário|Preço atual|Taxas %|Margem alvo %','Use percentuais em pontos, por exemplo 12 para 12%. Inclua no custo o rateio desejado.','Preço de referência = custo ÷ (1 − taxas − margem alvo), arredondado para cima em centavos. As taxas incidem sobre a venda. Valide condições de mercado antes de reajustar.',[['Embalagem M',12,18,12,25],['Embalagem G',18,32,12,25],['Fita adesiva',6,8,10,20]]],
 ['Fornecedores','Gestão de fornecedores','Compare pontualidade e concentração das compras por fornecedor.','Fornecedor|Compras|Entregas|No prazo','Consolide por fornecedor. Use o mesmo período para valores e entregas recebidas.','Pontualidade = entregas no prazo ÷ entregas recebidas. A referência ilustrativa é 95%. A participação considera o valor das compras. Itens sem entregas ficam sem avaliação de prazo.',[['Fornecedor A',42000,50,47],['Fornecedor B',21500,25,25],['Fornecedor C',12100,15,12]]]]
-let tab=0,states=apps.map(a=>({rows:a[6],example:true,days:90,initial:5000})),parsed=[],limit=()=>tab?200:10
+const slugs=['estoque','fluxo-de-caixa','dre','precos','fornecedores']
+let tab=Math.max(0,slugs.indexOf(new URLSearchParams(location.search).get('analise'))),states=apps.map(a=>({rows:a[6],example:true,days:90,initial:5000})),parsed=[],limit=()=>tab?200:10
 const cols=()=>apps[tab][3].split('|')
 function render(){
+ const url=new URL(location.href);url.searchParams.set('analise',slugs[tab]);history.replaceState(null,'',url)
+ document.title=apps[tab][1]+' | Marques Consultoria Estratégica'
  const a=apps[tab],state=states[tab],r=state.rows
  el('tabs').innerHTML=apps.map((x,i)=>'<button class="'+(i===tab?'active':'')+'" aria-pressed="'+(i===tab)+'" onclick="tab='+i+';render()">'+x[0]+'</button>').join('')
- el('title').textContent=a[1];el('desc').textContent=a[2];el('rules').textContent=a[5];el('xls').hidden=!!tab
+ el('tabs').querySelector('.active').scrollIntoView({block:'nearest',inline:'nearest'});el('title').textContent=a[1];el('desc').textContent=a[2];el('rules').textContent=a[5];el('xls').hidden=!!tab
  el('mode').textContent=state.example?'Exemplo fictício':'Seus dados'
  el('count').textContent=r.length+' de '+limit()+' registros'+(!tab?'  ·  '+state.days+' dias':'')
  el('reset').hidden=state.example

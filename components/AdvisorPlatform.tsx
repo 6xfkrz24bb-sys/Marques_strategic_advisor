@@ -21,6 +21,13 @@ const primaryButtonClass = `${goldButtonClass} border-brand-rim bg-brand-button 
 const outlineButtonClass = `${goldButtonClass} border-brand-rim hover:bg-brand-button`;
 const buttonClass = `${outlineButtonClass} px-6 py-3 text-[11px] font-medium uppercase tracking-[0.16em]`;
 
+const freeTools = [
+  { slug: 'estoque', title: 'Estoque', question: 'Quanto dinheiro está parado e o que pode faltar?', Icon: Boxes },
+  { slug: 'fluxo-de-caixa', title: 'Fluxo de caixa', question: 'Quando o saldo pode ficar negativo?', Icon: TrendingUp },
+  { slug: 'dre', title: 'DRE gerencial', question: 'Em quais períodos a operação perdeu margem?', Icon: BarChart3 },
+  { slug: 'precos', title: 'Formação de preço', question: 'Seu preço cobre os custos e a margem desejada?', Icon: Calculator },
+  { slug: 'fornecedores', title: 'Fornecedores', question: 'Quem entrega no prazo e concentra suas compras?', Icon: Truck }
+];
 const stockExample = [
   { item: 'Embalagem M', signal: 'Sem venda há 75 dias', action: 'Rever novas compras' },
   { item: 'Embalagem G', signal: 'Estoque para 8 dias', action: 'Priorizar reposição' },
@@ -243,14 +250,29 @@ export function AdvisorPlatform() {
       {alertMessage && <div role="status" className="mx-auto mt-4 max-w-4xl border border-brand-gold/20 bg-brand-gold/[0.07] px-4 py-3 text-sm font-light text-brand-ivory">{alertMessage}</div>}
 
       {view === 'inicio' && <>
+        <section className="mx-auto max-w-7xl px-6 pb-8 pt-12 lg:px-10 lg:pt-16">
+          <p className="text-[11px] uppercase tracking-[.2em] text-brand-gold">Ferramentas gratuitas</p>
+          <h1 className="mt-4 text-4xl font-extralight text-brand-ivory md:text-5xl">O que você quer analisar?</h1>
+          <p className="mt-4 max-w-3xl text-brand-muted">Escolha um tema e teste com exemplos ou com um relatório do seu sistema. Os dados ficam no navegador.</p>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {freeTools.map(({slug,title,question,Icon}) => (
+              <a key={slug} href={`/ferramentas.html?analise=${slug}`} className="group flex flex-col border border-brand-line bg-brand-panel/75 p-5 transition hover:border-brand-gold focus-visible:outline-brand-gold">
+                <Icon aria-hidden="true" className="h-6 w-6 stroke-[1.4] text-brand-gold"/>
+                <h2 className="mt-4 text-lg font-medium">{title}</h2>
+                <p className="mb-5 mt-2 text-sm leading-relaxed text-brand-muted">{question}</p>
+                <span className="mt-auto text-sm font-medium text-brand-gold group-hover:underline">Fazer análise gratuita ↗</span>
+              </a>
+            ))}
+          </div>
+        </section>
         <section id="raio-x-estoque" className="mx-auto grid max-w-7xl scroll-mt-28 items-center gap-10 px-6 py-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:px-10 lg:py-24">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-brand-gold">Raio-X de Estoque para pequenos distribuidores</p>
-            <h1 className="mt-6 max-w-4xl text-4xl font-extralight leading-[1.12] text-brand-ivory md:text-6xl">Descubra quanto dinheiro está parado no seu estoque <span className="font-light text-brand-gold">e o que comprar primeiro.</span></h1>
+            <h2 className="mt-6 max-w-4xl text-4xl font-extralight leading-[1.12] text-brand-ivory md:text-6xl">Descubra quanto dinheiro está parado no seu estoque <span className="font-light text-brand-gold">e o que comprar primeiro.</span></h2>
             <p className="mt-6 max-w-2xl text-base font-light leading-relaxed text-brand-muted md:text-lg">Envie uma planilha simples e receba uma análise em Excel com o valor do estoque parado, as prioridades de reposição e três ações para decidir o que fazer primeiro.</p>
             <p className="mt-4 text-sm font-light leading-relaxed text-brand-muted">Até 200 itens. Entrega em até 5 dias úteis após o recebimento da base completa.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a href="/ferramentas.html" className={`${primaryButtonClass} px-6 py-4`}>Testar grátis e baixar Excel demo</a>
+              <a href="/ferramentas.html" className={`${primaryButtonClass} px-6 py-4`}>Ver o painel e baixar Excel demo</a>
               <button onClick={() => openContact(true)} className={`${outlineButtonClass} px-6 py-4`}>Quero avaliar meu estoque</button>
               <button onClick={() => navigate('areas')} className={buttonClass}>Ver diagnósticos gratuitos</button>
             </div>
