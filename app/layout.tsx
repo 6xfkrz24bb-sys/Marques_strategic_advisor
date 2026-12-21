@@ -11,11 +11,11 @@ export const metadata: Metadata = {
   icons: {
     icon: '/icons/marques-icon.svg',
     shortcut: '/icons/marques-icon.svg',
-    apple: [{ url: '/icons/mca-growth-180.png', sizes: '180x180', type: 'image/png' }]
+    apple: [{ url: '/icons/mce-growth-180.png', sizes: '180x180', type: 'image/png' }]
   },
   appleWebApp: {
     capable: true,
-    title: 'MCA',
+    title: 'MCE',
     statusBarStyle: 'black-translucent'
   }
 };

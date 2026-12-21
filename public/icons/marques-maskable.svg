@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Marques Consultoria Estratégica">
   <rect width="512" height="512" fill="#020617"/>
   <path d="M115 320 195 240 254 293 397 150 M307 150H397V240" fill="none" stroke="#F59E0B" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="260" y="410" fill="#F8FAFC" font-family="Arial, sans-serif" font-size="54" font-weight="700" text-anchor="middle" letter-spacing="9">MCA</text>
+  <text x="260" y="410" fill="#F8FAFC" font-family="Arial, sans-serif" font-size="54" font-weight="700" text-anchor="middle" letter-spacing="9">MCE</text>
 </svg>
