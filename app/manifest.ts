@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next';
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Marques Consultoria Estratégica',
-    short_name: 'Marques Consultoria',
+    short_name: 'MCE',
     description: 'Consultoria em gestão, finanças, operações, suprimentos e logística para pequenas e médias empresas.',
     start_url: '/',
     scope: '/',

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    title: 'Marques Consultoria',
+    title: 'MCE',
     statusBarStyle: 'black-translucent'
   }
 };

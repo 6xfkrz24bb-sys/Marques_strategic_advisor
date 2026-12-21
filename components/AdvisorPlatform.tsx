@@ -308,7 +308,7 @@ export function AdvisorPlatform() {
             </label>
             <p className="mt-2">XLSX apenas com valores ou CSV UTF-8, até 2 MB. Remova fórmulas, links, macros, dados pessoais e abas desnecessárias.</p>
             {reportFile && <><p className="mt-3 break-all text-brand-ivory">{reportFile.name} · {Math.ceil(reportFile.size / 1000)} KB <button type="button" className="ml-2 text-brand-gold underline" onClick={() => setReportFile(null)}>Remover</button></p>
-            <label className="mt-3 flex items-start gap-2"><input className="mt-1" type="checkbox" required />Autorizo o registro do arquivo junto à solicitação e seu envio por e-mail à Marques Consultoria para análise.</label></>}
+            <label className="mt-3 flex items-start gap-2"><input className="mt-1" type="checkbox" required />Autorizo o registro do arquivo junto à solicitação e seu envio por e-mail à Marques Consultoria Estratégica para análise.</label></>}
           </div>
           </fieldset><button disabled={contactBusy} className={`${primaryButtonClass} py-3 disabled:opacity-60 sm:col-span-2`}>{contactBusy ? 'Enviando...' : contactNeedsRetry ? 'Tentar novamente' : 'Enviar para Mateus'}</button></form>
       </section>}

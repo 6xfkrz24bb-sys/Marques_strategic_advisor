@@ -3,5 +3,5 @@
   <circle cx="256" cy="256" r="218" fill="#0f172a"/>
   <path d="M118 306L192 232L252 292L394 150" fill="none" stroke="#CCAC6B" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M310 150H394V234" fill="none" stroke="#CCAC6B" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="256" y="397" fill="#F7F3EA" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="400" text-anchor="middle" letter-spacing="9">MC</text>
+  <text x="256" y="397" fill="#F7F3EA" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="400" text-anchor="middle" letter-spacing="9">MCE</text>
 </svg>
