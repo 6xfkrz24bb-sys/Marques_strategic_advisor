@@ -1,5 +1,131 @@
 [
   {
+    "date": "2026-12-22",
+    "title": "PTAX recua, Brent sobe 3,1% e fretes seguem pressionados pelos custos",
+    "lead": "O dólar PTAX recuou a R$ 5,6635, mas o Brent fevereiro/27 avançou cerca de 3,1% no dia, combinação que reduz parte do risco cambial sem aliviar o custo energético. O diesel S10 permanece na média semanal de R$ 7,05/L, enquanto Selic de 13,75% e IPCA de 4,82% em 12 meses mantêm o caixa pressionado. Para PMEs, a decisão central é preservar margem e liquidez: rever exposição a combustível, evitar estoque financiado sem giro comprovado e usar cenários de frete que separem piso ANTT, reajuste por INCT e custos de longa distância.",
+    "data": [
+      [
+        "Dólar · PTAX venda",
+        "R$ 5,6635",
+        "−0,22% ante o fechamento anterior",
+        "22 dez 2026",
+        "BCB",
+        "https://ptax.bcb.gov.br/ptax_internet/consultarUltimaCotacaoDolar.do"
+      ],
+      [
+        "Brent · fevereiro/27",
+        "US$ 93,40",
+        "+3,08% no dia · barril",
+        "22 dez 2026 · dado atrasado",
+        "ICE",
+        "https://www.ice.com/products/219/Brent-Crude-Futures/data?marketId=6018423"
+      ],
+      [
+        "Diesel B S10",
+        "R$ 7,05/L",
+        "−0,84% na semana · Brasil",
+        "13 a 19 dez 2026",
+        "ANP",
+        "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-51.pdf#page=6"
+      ],
+      [
+        "Trigo · Paraná",
+        "R$ 1.599,31/t",
+        "0,00% no dia · preço médio Cepea/Esalq",
+        "21 dez 2026",
+        "Cepea/Notícias Agrícolas",
+        "https://www.noticiasagricolas.com.br/cotacoes/trigo"
+      ],
+      [
+        "Selic · meta",
+        "13,75%",
+        "ao ano · realizado",
+        "Desde 10 dez 2026",
+        "BCB",
+        "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=46470&tipo=Comunicado"
+      ],
+      [
+        "IPCA",
+        "+0,36%",
+        "no mês · 4,82% em 12 meses",
+        "Nov 2026 · realizado",
+        "IBGE",
+        "https://www.ibge.gov.br/indicadores/ipca"
+      ],
+      [
+        "IGP-M",
+        "+1,24%",
+        "no mês · 6,26% em 12 meses",
+        "Nov 2026 · realizado",
+        "FGV IBRE",
+        "https://portal.fgv.br/noticias/igp-m-novembro-2026"
+      ],
+      [
+        "PIB · 3º tri 2026",
+        "−0,4%",
+        "contra o trimestre anterior · +1,1% a/a",
+        "Divulgado em 2 dez · realizado",
+        "IBGE",
+        "https://www.ibge.gov.br/estatisticas/economicas/industria/9300-.html"
+      ],
+      [
+        "PIB 2027 · Focus",
+        "+0,60%",
+        "mediana de projeções · era +0,70%",
+        "Focus de 21 dez 2026",
+        "BCB/Agência Brasil",
+        "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mercado-aumenta-expectativa-de-inflacao-em-2027-mas-reduz-de-juros"
+      ],
+      [
+        "INCTF · fracionada",
+        "+0,35%",
+        "no mês · +8,41% em 12 meses",
+        "Nov 2026",
+        "NTC/DECOPE",
+        "https://www.portalntc.org.br/relatorio-mensal-do-indice-nacional-de-custos-do-transporte-inctf-e-inctl-novembro-26/"
+      ],
+      [
+        "INCTL · lotação",
+        "+0,66%",
+        "no mês · +5,38% em 12 meses",
+        "Nov 2026",
+        "NTC/DECOPE",
+        "https://www.portalntc.org.br/relatorio-mensal-do-indice-nacional-de-custos-do-transporte-inctf-e-inctl-novembro-26/"
+      ],
+      [
+        "ANTT · piso mínimo",
+        "R$ 7,33/L",
+        "diesel S10 de referência nos coeficientes vigentes",
+        "Desde 30 set 2026",
+        "ANTT",
+        "https://www.gov.br/antt/pt-br/assuntos/ultimas-noticias-antt/antt-atualiza-coeficientes-do-piso-minimo-do-frete-e-divulga-novo-preco-de-referencia-do-diesel"
+      ],
+      [
+        "Cabotagem · contêineres",
+        "480,6 mil TEUs",
+        "+3,0% a/a · doméstica −1,9%",
+        "3º tri 2026",
+        "Ministério de Portos e Aeroportos",
+        "https://www.gov.br/portos-e-aeroportos/pt-br/assuntos/noticias/2026/12/movimentacao-de-conteineres-na-cabotagem-cresce-3-no-terceiro-trimestre-de-2026"
+      ]
+    ],
+    "actions": [
+      [
+        "Transporte",
+        "Atualize hoje a planilha de rotas com três cenários: diesel a R$ 7,05/L, INCTL de +5,38% em 12 meses e piso ANTT vigente. Separe pedágio, tributos e margem antes de aceitar reajuste."
+      ],
+      [
+        "Compras",
+        "Para insumos dolarizados ou ligados ao petróleo, peça três cotações com validade e defina gatilhos de aprovação. Compare a PTAX de R$ 5,6635 com a taxa efetiva do banco e o Brent fevereiro/27 a US$ 93,40."
+      ],
+      [
+        "Caixa e preços",
+        "Recalcule a margem dos cinco itens de maior giro com Selic de 13,75% e estresse de inflação Focus de 5,38% para 2027. Evite antecipar estoque se o desconto não superar o custo financeiro e o risco de giro."
+      ]
+    ],
+    "freight": "No rodoviário, o INCTL avançou 0,66% em novembro e 5,38% em 12 meses; o INCTF, 0,35% e 8,41%. Use o índice compatível com a operação e mantenha pedágio, tributos e margem separados. O piso ANTT segue os coeficientes vigentes desde 30 de setembro, referenciados em diesel S10 a R$ 7,33/L; confira carga e eixos antes de negociar. Na cabotagem, o volume total cresceu 3% no 3º trimestre, mas a carga doméstica caiu 1,9%; compare porta a porta, prazo e capital em trânsito. Sem nova atualização pública confirmada hoje para diesel semanal, trigo, inflação, INCT e piso ANTT, foram mantidas as datas reais dos últimos dados."
+  },
+  {
     "date": "2026-12-21",
     "title": "Diesel recua no Brasil, mas o petróleo fecha em alta",
     "lead": "O diesel caiu R$ 0,06 por litro na semana, enquanto o petróleo subiu hoje. O alívio no abastecimento pode ser temporário. Com a Selic em 13,75% ao ano e o mercado projetando crescimento de apenas 0,60% em 2027, antecipar compras exige cuidado. Para janeiro, compare o desconto do fornecedor com o custo de financiar o estoque e teste se o caixa suporta vendas estáveis.",
