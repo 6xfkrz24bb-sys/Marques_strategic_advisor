@@ -123,6 +123,62 @@
         "3º tri 2026 · último dado trimestral confirmado",
         "Ministério de Portos e Aeroportos",
         "https://www.gov.br/portos-e-aeroportos/pt-br/assuntos/noticias/2026/12/movimentacao-de-conteineres-na-cabotagem-cresce-3-no-terceiro-trimestre-de-2026"
+      ],
+      [
+        "Drewry WCI · contêineres",
+        "US$ 4.609/FEU",
+        "+6% na semana · índice global",
+        "17 dez 2026 · última leitura confirmada",
+        "Drewry",
+        "https://www.drewry.co.uk/supply-chain-advisors/world-container-index-weekly-update?topics=Freight+Cost+Benchmarking"
+      ],
+      [
+        "IPCA 2026 · Focus",
+        "5,20%",
+        "Mediana de mercado · projeção anual",
+        "Focus de 18 dez 2026",
+        "BCB",
+        "https://www.bcb.gov.br/content/focus/focus/R20261218.pdf#page=1"
+      ],
+      [
+        "PIB 2026 · Focus",
+        "1,69%",
+        "Mediana de mercado · projeção anual",
+        "Focus de 18 dez 2026",
+        "BCB",
+        "https://www.bcb.gov.br/content/focus/focus/R20261218.pdf#page=1"
+      ],
+      [
+        "XSI-C · Ásia → costa leste da América do Sul",
+        "US$ 6.232/FEU",
+        "+4,07% na última leitura · +75,80% em 30 dias",
+        "23 dez 2026 · índice regional",
+        "Xeneta / Compass",
+        "https://www.xeneta.com/xsi"
+      ],
+      [
+        "XSI-C · norte da Europa → costa leste da América do Sul",
+        "US$ 678/FEU",
+        "−1,17% na última leitura · −13,08% em 30 dias",
+        "23 dez 2026 · índice regional",
+        "Xeneta / Compass",
+        "https://www.xeneta.com/xsi"
+      ],
+      [
+        "Baltic Dry Index",
+        "3.259 pontos",
+        "−18 pontos · referência global de granel seco",
+        "23 dez 2026",
+        "Baltic Exchange via Baird Maritime",
+        "https://www.bairdmaritime.com/shipping/dry-cargo/bulkers/panamax-and-supramax-rate-drops-drag-baltic-index-down-from-nearly-two-week-high"
+      ],
+      [
+        "Bunker VLSFO · Santos",
+        "US$ 830,25/t",
+        "+0,48% na última leitura",
+        "23 dez 2026",
+        "OilMonster",
+        "https://www.oilmonster.com/bunker-fuel-prices/south-america/45"
       ]
     ],
     "actions": [
@@ -139,7 +195,166 @@
         "Recalcule o piso aplicável nas três rotas rodoviárias de maior gasto. Na rota mais longa que tenha alternativa marítima, cote o custo porta a porta e monetize os dias extras de estoque em trânsito."
       ]
     ],
-    "freight": "A média de revenda do diesel S10 da ANP ficou em R$ 7,05/L, 3,82% abaixo dos R$ 7,33/L de referência da tabela da ANTT. Ao cotar carga lotação, calcule o piso aplicável com a tabela vigente, a distância, o tipo de carga e os eixos. Na revisão contratual, confira o índice previsto para a operação. Em novembro, o INCT-L subiu 0,66% e o INCT-F, 0,35%. Na cabotagem, o volume total em contêineres avançou 3,0% no 3º trimestre ante um ano antes, enquanto o volume doméstico recuou 1,9%. Compare coleta, entrega, taxas portuárias, prazo e capital em trânsito antes de decidir pela troca de modal. Desde a edição anterior, o trigo passa a refletir o fechamento de 22 de dezembro. Diesel semanal, Selic, IPCA mensal, IGP-M, PIB, Focus, INCT, piso da ANTT e cabotagem mantêm os períodos indicados."
+    "freight": "A média de revenda do diesel S10 da ANP ficou em R$ 7,05/L, 3,82% abaixo dos R$ 7,33/L de referência da tabela da ANTT. Ao cotar carga lotação, calcule o piso aplicável com a tabela vigente, a distância, o tipo de carga e os eixos. Na revisão contratual, confira o índice previsto para a operação. Em novembro, o INCT-L subiu 0,66% e o INCT-F, 0,35%. Na cabotagem, o volume total em contêineres avançou 3,0% no 3º trimestre ante um ano antes, enquanto o volume doméstico recuou 1,9%. Compare coleta, entrega, taxas portuárias, prazo e capital em trânsito antes de decidir pela troca de modal. Desde a edição anterior, o trigo passa a refletir o fechamento de 22 de dezembro. Diesel semanal, Selic, IPCA mensal, IGP-M, PIB, Focus, INCT, piso da ANTT e cabotagem mantêm os períodos indicados.",
+    "analysis": [
+      {
+        "title": "Petróleo, câmbio e trigo",
+        "paragraphs": [
+          "No pregão de 23/12, o Brent para entrega em fevereiro de 2027 recuou 3,46%, a US$ 90,65 por barril. A PTAX de venda caiu de R$ 5,6635 em 22/12 para R$ 5,6568 em 23/12. Os dois movimentos aliviam a pressão de reposição no curto prazo. Em compras dolarizadas, valide o câmbio efetivo, as taxas e a validade da proposta.",
+          "O trigo no Paraná fechou em R$ 1.598,13/t em 22/12. A referência local serve para acompanhar a compra doméstica. Na importação, compare o custo no destino, com câmbio, frete marítimo, seguro e despesas portuárias."
+        ]
+      },
+      {
+        "title": "Inflação, juros e atividade",
+        "paragraphs": [
+          "O IPCA-15 subiu de 0,22% em novembro para 0,67% em dezembro e encerrou 2026 em 5,08%. O IPCA oficial disponível é o de novembro, com 0,36% no mês e 4,82% em 12 meses. O IGP-M marcou 1,24% em novembro e 6,26% em 12 meses. Use o índice e o período previstos no contrato ao revisar reajustes.",
+          "Com a Selic vigente em 13,75% ao ano, simule o custo financeiro de antecipar estoques. O PIB recuou 0,4% no terceiro trimestre em relação ao segundo, com ajuste sazonal, e avançou 1,1% frente ao mesmo trimestre de 2025."
+        ]
+      },
+      {
+        "title": "Expectativas para 2026 e 2027",
+        "paragraphs": [
+          "No Focus com referência em 18/12, a mediana do PIB é de 1,69% em 2026 e 0,60% em 2027. A mediana do IPCA passa de 5,20% para 5,38% nesses dois anos. São projeções de mercado. Use essas premissas em cenários de demanda, capital de giro e reajuste e acompanhe as revisões semanais."
+        ]
+      },
+      {
+        "title": "Diesel e monitor de reajuste de fretes",
+        "paragraphs": [
+          "A ANP apurou diesel S10 a R$ 7,05/L na revenda nacional entre 13 e 19/12, com queda semanal de 0,84%. A tabela vigente da ANTT usa referência de R$ 7,33/L. São medidas distintas. A diferença de 3,82% por si só não altera o piso.",
+          "Para avaliar reajuste, separe o custo observado na praça da pressão futura de Brent, câmbio e paridade. Peça evidência do custo contratado e evite somar uma revisão de diesel a um índice que já incorpora o mesmo efeito. A tabela reúne as referências do INCT-L e do INCT-F para novembro."
+        ]
+      },
+      {
+        "title": "Fretes internacionais e cabotagem",
+        "paragraphs": [
+          "Em 17/12, o Drewry WCI subiu 6%, para US$ 4.609 por contêiner de 40 pés. É um índice global. As tarifas de importação para o Brasil variam por corredor, porto, serviço e data. Solicite preço total, sobretaxas, trânsito e disponibilidade a armadores e agentes para comparar propostas para Pecém, Suape, Aratu, Rio de Janeiro, Santos, Porto Alegre e Paranaguá.",
+          "O XSI-C da Ásia para a costa leste da América do Sul atingiu US$ 6.232/FEU, alta de 75,80% em 30 dias. No corredor do norte da Europa para a mesma região, o índice ficou em US$ 678/FEU, queda de 13,08% em 30 dias. São referências regionais. O Baltic Dry Index caiu a 3.259 pontos e o VLSFO de Santos subiu a US$ 830,25/t. Confirme sobretaxas e janelas de embarque antes de fechar.",
+          "Para trigo a granel, referência de contêiner não substitui cotação de granel por origem e destino. Na cabotagem, compare o custo porta a porta com a alternativa rodoviária, incluindo prazo, estoque em trânsito, coleta, entrega e taxas."
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "title": "Brent futuro · fechamentos de 22 e 23/12",
+        "unit": "US$/barril",
+        "source": "AFP via UOL e EBC · contrato para entrega em fevereiro/2027.",
+        "rows": [
+          {
+            "label": "22/12/2026",
+            "value": 93.9
+          },
+          {
+            "label": "23/12/2026",
+            "value": 90.65
+          }
+        ]
+      },
+      {
+        "title": "Dólar PTAX de venda",
+        "unit": "R$/US$",
+        "source": "Banco Central · fechamentos de 22 e 23/12/2026.",
+        "rows": [
+          {
+            "label": "22/12/2026",
+            "value": 5.6635
+          },
+          {
+            "label": "23/12/2026",
+            "value": 5.6568
+          }
+        ]
+      },
+      {
+        "title": "IPCA-15 · variação mensal",
+        "unit": "%",
+        "source": "IBGE · novembro e dezembro de 2026.",
+        "rows": [
+          {
+            "label": "Novembro",
+            "value": 0.22
+          },
+          {
+            "label": "Dezembro",
+            "value": 0.67
+          }
+        ]
+      },
+      {
+        "title": "IPCA · projeções de mercado",
+        "unit": "%",
+        "source": "BCB · Focus de 18/12/2026 · medianas anuais.",
+        "rows": [
+          {
+            "label": "2026",
+            "value": 5.2
+          },
+          {
+            "label": "2027",
+            "value": 5.38
+          }
+        ]
+      },
+      {
+        "title": "PIB · projeções de mercado",
+        "unit": "%",
+        "source": "BCB · Focus de 18/12/2026 · medianas anuais.",
+        "rows": [
+          {
+            "label": "2026",
+            "value": 1.69
+          },
+          {
+            "label": "2027",
+            "value": 0.6
+          }
+        ]
+      },
+      {
+        "title": "Diesel S10 · revenda e referência regulatória",
+        "unit": "R$/L",
+        "source": "ANP, 13–19/12/2026, e ANTT, referência vigente na edição.",
+        "rows": [
+          {
+            "label": "ANP · revenda nacional",
+            "value": 7.05
+          },
+          {
+            "label": "ANTT · referência do piso",
+            "value": 7.33
+          }
+        ]
+      },
+      {
+        "title": "Frete de contêiner · referências regionais",
+        "unit": "US$/FEU",
+        "rows": [
+          {
+            "label": "Ásia → costa leste da América do Sul",
+            "value": 6232
+          },
+          {
+            "label": "Norte da Europa → costa leste da América do Sul",
+            "value": 678
+          }
+        ],
+        "source": "Xeneta / Compass · 23/12/2026 · índices regionais."
+      },
+      {
+        "title": "Baltic Dry Index · frete de granel seco",
+        "unit": "pontos",
+        "rows": [
+          {
+            "label": "22/12/2026",
+            "value": 3277
+          },
+          {
+            "label": "23/12/2026",
+            "value": 3259
+          }
+        ],
+        "source": "Baltic Exchange via Baird Maritime · índice global."
+      }
+    ]
   },
   {
     "date": "2026-12-22",

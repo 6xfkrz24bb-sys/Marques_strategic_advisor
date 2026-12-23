@@ -17,7 +17,7 @@ export default function Actions({day}:{day:string}){
  const url=URL.createObjectURL(await res.blob());const a=document.createElement('a');a.href=url;a.download='MCE-Radar-'+day+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);set('PDF gerado. Confira os downloads do navegador.');toggle(false)
  }catch{set('Falha de conexão. Tente novamente.')}finally{wait(false)}
  }
- return <div className="tools text-sm"><div className="flex flex-wrap items-center gap-5"><button className="bg-brand-gold px-4 py-3 font-semibold text-[#0c1220]" aria-expanded={open} onClick={()=>{toggle(!open);set('')}}>Baixar PDF grátis · Cadastro</button><button className="text-brand-gold" onClick={share}>Compartilhar edição ↗</button></div>
+ return <div className="tools text-sm"><div className="flex flex-wrap items-center gap-5"><button className="bg-brand-gold px-4 py-3 font-semibold text-[#0c1220]" aria-expanded={open} onClick={()=>{toggle(!open);set('')}}>Baixar relatório completo em PDF</button><button className="text-brand-gold" onClick={share}>Compartilhar edição ↗</button></div>
  {open&&<form onSubmit={download} className="mt-4 max-w-xl space-y-4 border border-white/15 bg-[#131e31] p-5"><h3 className="text-lg">Receba a edição de {day.split('-').reverse().join('/')}</h3>
  <label className="block">Nome<input name="name" autoComplete="name" minLength={2} maxLength={100} required className="mt-1 block w-full bg-white p-3 text-base text-slate-900"/></label>
  <label className="block">E-mail<input type="email" name="email" autoComplete="email" maxLength={254} required className="mt-1 block w-full bg-white p-3 text-base text-slate-900"/></label>
