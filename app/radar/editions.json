@@ -2,7 +2,7 @@
   {
     "date": "2026-12-23",
     "title": "Brent cai 3,46% e prévia da inflação acelera para 0,67% em dezembro",
-    "lead": "O Brent para fevereiro de 2027 fechou em queda de 3,46%, a US$ 90,65 por barril, e o dólar PTAX de venda recuou 0,12%, a R$ 5,6568. A prévia da inflação acelerou de 0,22% em novembro para 0,67% em dezembro e encerrou 2026 em 5,08%. Com a Selic em 13,75% ao ano, financiar estoque continua oneroso, e o recuo do petróleo pode demorar a chegar ao diesel. Para PMEs, vale negociar a validade das cotações de janeiro e aprovar compras antecipadas quando o desconto cobrir o custo do capital e o risco de giro.",
+    "lead": "No pregão de 23 de dezembro de 2026, o contrato futuro do petróleo Brent para entrega em fevereiro de 2027 fechou em queda de 3,46%, a US$ 90,65 por barril. No mesmo dia, o dólar PTAX de venda recuou 0,12%, a R$ 5,6568. A prévia da inflação acelerou de 0,22% em novembro para 0,67% em dezembro e encerrou 2026 em 5,08%. Com a Selic em 13,75% ao ano, financiar estoque continua oneroso, e o recuo do petróleo pode demorar a chegar ao diesel. Para PMEs, vale negociar a validade das cotações de janeiro e aprovar compras antecipadas quando o desconto cobrir o custo do capital e o risco de giro.",
     "data": [
       [
         "Dólar · PTAX venda",
@@ -13,12 +13,12 @@
         "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial=%2712-22-2026%27&@dataFinalCotacao=%2712-23-2026%27&$format=json"
       ],
       [
-        "Brent · fevereiro/27",
+        "Brent · contrato futuro",
         "US$ 90,65/barril",
-        "−3,46% ante o fechamento anterior",
+        "−3,46% ante o fechamento anterior · entrega em fev/2027",
         "23 dez 2026 · fechamento",
-        "Xinhua via NAMPA",
-        "https://www.nampa.org/text/23097584"
+        "AFP via UOL",
+        "https://noticias.uol.com.br/ultimas-noticias/afp/2026/12/23/petroleo-fecha-em-baixa.htm"
       ],
       [
         "Diesel B S10",
