@@ -1,6 +1,8 @@
 'use client';
 import {useEffect,useState} from 'react';
+import {analyticsPage,trackAnalytics} from '@/lib/analytics-client';
 export default function Actions({day}:{day:string}){
+ useEffect(()=>{analyticsPage({edition:day})},[day]);
  const [open,toggle]=useState(false),[msg,set]=useState(''),[busy,wait]=useState(false);
  useEffect(()=>{
    function block(ev:Event){if(ev.target instanceof Element && ev.target.closest('main')&&!ev.target.closest('input,textarea,a,button'))ev.preventDefault()}
@@ -14,10 +16,10 @@ export default function Actions({day}:{day:string}){
  try{
  const res=await fetch('/api/radar/pdf',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({day,name:data.get('name'),email:data.get('email')})});
  if(!res.ok||res.headers.get('content-type')!=='application/pdf'){set(res.status===400?'Confira seu nome e e-mail.':'PDF indisponível no momento. Tente novamente.');return}
- const url=URL.createObjectURL(await res.blob());const a=document.createElement('a');a.href=url;a.download='MCE-Radar-'+day+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);set('PDF gerado. Confira os downloads do navegador.');toggle(false)
+ const url=URL.createObjectURL(await res.blob());const a=document.createElement('a');a.href=url;a.download='MCE-Radar-'+day+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);trackAnalytics('radar_pdf_download',{edition_date:day});if(res.headers.get('X-MCE-New-Reader')==='true')trackAnalytics('generate_lead',{lead_type:'radar'});set('PDF gerado. Confira os downloads do navegador.');toggle(false)
  }catch{set('Falha de conexão. Tente novamente.')}finally{wait(false)}
  }
- return <div className="tools text-sm"><div className="flex flex-wrap items-center gap-5"><button className="bg-brand-gold px-4 py-3 font-semibold text-[#0c1220]" aria-expanded={open} onClick={()=>{toggle(!open);set('')}}>Baixar PDF grátis · Cadastro</button><button className="text-brand-gold" onClick={share}>Compartilhar edição ↗</button></div>
+ return <div className="tools text-sm" data-mce-radar-day={day}><div className="flex flex-wrap items-center gap-5"><button className="bg-brand-gold px-4 py-3 font-semibold text-[#0c1220]" aria-expanded={open} onClick={()=>{toggle(!open);set('')}}>Baixar PDF grátis · Cadastro</button><button className="text-brand-gold" onClick={share}>Compartilhar edição ↗</button></div>
  {open&&<form onSubmit={download} className="mt-4 max-w-xl space-y-4 border border-white/15 bg-[#131e31] p-5"><h3 className="text-lg">Receba a edição de {day.split('-').reverse().join('/')}</h3>
  <label className="block">Nome<input name="name" autoComplete="name" minLength={2} maxLength={100} required className="mt-1 block w-full bg-white p-3 text-base text-slate-900"/></label>
  <label className="block">E-mail<input type="email" name="email" autoComplete="email" maxLength={254} required className="mt-1 block w-full bg-white p-3 text-base text-slate-900"/></label>

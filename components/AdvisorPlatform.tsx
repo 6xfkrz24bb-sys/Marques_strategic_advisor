@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { advisors, getAdvisor } from '@/lib/advisors';
 import { isEmail } from '@/lib/api-validation';
+import { analyticsPage, trackAnalytics } from '@/lib/analytics-client';
 import { LeadSubmissionError, submitSiteLead } from '@/lib/lead-submission';
 
 type ViewName = 'inicio' | 'areas' | 'diagnostico' | 'contato';
@@ -74,6 +75,8 @@ export function AdvisorPlatform({radar}: {radar?: import("react").ReactNode}) {
   const diagnosticNeedsRetry = quizAnswers.length === diagnosticArea.questions.length && !quizFinished;
   const alertMessage = view === 'diagnostico' ? diagnosticNotice : view === 'contato' ? contactNotice : '';
 
+  useEffect(() => { analyticsPage({ view }); }, [view]);
+
   function navigate(nextView: ViewName) {
     if (nextView !== 'contato' && !contactKey.current && !contactInFlight.current) setReportFile(null);
     setView(nextView);
@@ -135,6 +138,7 @@ export function AdvisorPlatform({radar}: {radar?: import("react").ReactNode}) {
         name: leadName, email: leadEmail, whatsapp: leadWhatsapp, company: leadCompany,
         agentId: diagnosticArea.id, answers
       });
+      trackAnalytics('generate_lead', { lead_type: 'diagnostico' });
       setQuizFinished(true);
       if (!confirmation.emailSent) {
         setDiagnosticNotice('Diagnóstico registrado. A notificação por e-mail ainda não foi confirmada.');
@@ -209,6 +213,7 @@ export function AdvisorPlatform({radar}: {radar?: import("react").ReactNode}) {
         ? { ...contact, subject: stockSubject, message: contact.message.trim() || stockDefaultMessage }
         : contact;
       const confirmation = await submitSiteLead('/api/contact', contactKey.current, { ...payload, report });
+      trackAnalytics('generate_lead', { lead_type: stockContact ? 'estoque' : 'contato' });
       contactKey.current = null;
       setContactNeedsRetry(false);
       setReportFile(null);
@@ -232,7 +237,7 @@ export function AdvisorPlatform({radar}: {radar?: import("react").ReactNode}) {
   }
 
   return (
-    <main className="min-h-screen consulting-page bg-brand-night text-brand-ivory">
+    <main data-mce-view={view} className="min-h-screen consulting-page bg-brand-night text-brand-ivory">
       <nav className="sticky top-0 z-40 border-b border-brand-ivory/[0.06] bg-brand-night/95 px-4 py-4 backdrop-blur md:px-10">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <button onClick={() => navigate('inicio')} className="flex items-center gap-2 text-left" aria-label="Ir para o início">

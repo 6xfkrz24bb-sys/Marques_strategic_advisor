@@ -94,6 +94,7 @@ export default function AdminPage() {
       <section className="mx-auto max-w-6xl border border-white/10 bg-slate-900/90 p-5 shadow-2xl shadow-black/20 sm:p-6">
         <p className="text-[10px] font-bold uppercase tracking-widest text-amber-500">Marques Consultoria Estratégica</p>
         <h1 className="mt-3 text-2xl font-light uppercase tracking-widest text-white">Admin</h1>
+        <a href="/admin/analytics" className="mt-3 inline-block text-amber-400 underline">MCE Analytics · audiência e vendas</a>
         <p className="mt-4 text-sm leading-relaxed text-slate-300">{status}</p>
 
         {summary && (

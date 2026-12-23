@@ -17,6 +17,7 @@
 <label>Ou cole uma tabela com cabeçalhos, copiada do Excel. Para milhares, use 1000 ou 1.000,00.<textarea rows="6" id="raw" spellcheck="false"></textarea></label>
 <div class="actions"><button id="blank">Limpar exemplos</button><button id="sample">Baixar modelo CSV</button><button id="map">Conferir colunas</button></div><div id="mapping"></div>
 <label id="days">Período de saídas em dias <input type="number" id="period" value="90" min="1" max="3660"></label><div id="err" role="alert"></div><button id="run" class="primary">Analisar no navegador</button></dialog>
+<script src="/mce-analytics.js"></script>
 <script>
 'use strict'
 const el=id=>document.getElementById(id),esc=x=>String(x).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s])),money=x=>x.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),pc=x=>(x*100).toFixed(1).replace('.',',')+'%',num=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:2}),sum=(a,f)=>a.reduce((s,r)=>s+f(r),0)
@@ -45,12 +46,41 @@ function shop(){
  el('buy').textContent=selling?'Comprar por R$ 79,90':'Em breve'
  el('hint').textContent=selling?'Pagamento pela Kiwify. Após a aprovação, acesse sua área de membros para baixar a planilha.':'Vendas em preparação. A versão demo continua grátis.'
 }
-el('buy').onclick=()=>{const link=checkout();if(link)location.assign(link)}
-window.addEventListener('pageshow',shop)
+let redirecting=false
+ el('buy').onclick=()=>{
+  const link=checkout(),sku=slugs[tab];if(!link||redirecting)return
+  redirecting=true
+  if(window.MCEAnalytics)window.MCEAnalytics.checkout(link,sku).catch(()=>location.assign(link))
+  else location.assign(link)
+ }
+ // Keep the native download fallback (e.g. JavaScript or fetch failure).
+ let downloading=false
+ el('xls').onclick=async ev=>{
+  if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return
+  ev.preventDefault();if(downloading)return
+  downloading=true
+  const href=el('xls').href,name=el('xls').download,sku=slugs[tab]
+  try{
+   const res=await fetch(href,{credentials:'same-origin'})
+   if(!res.ok)throw Error('download')
+   const blob=await res.blob()
+   const magic=new Uint8Array(await blob.slice(0,4).arrayBuffer())
+   if(magic[0]!==80||magic[1]!==75||magic[2]!==3||magic[3]!==4)throw Error('invalid file')
+   const url=URL.createObjectURL(blob),a=document.createElement('a')
+   a.href=url;a.download=name;document.body.append(a);a.click();a.remove()
+   setTimeout(()=>URL.revokeObjectURL(url),60000)
+   window.MCEAnalytics?.track('demo_download',{tool_id:sku})
+  }catch{
+   const a=document.createElement('a');a.href=href;a.download=name;document.body.append(a);a.click();a.remove()
+   // A fallback click cannot prove the response or download was successful.
+  }finally{downloading=false}
+ }
+window.addEventListener('pageshow',()=>{redirecting=false;shop()})
 function render(){
  shop()
  const url=new URL(location.href);url.searchParams.set('analise',slugs[tab]);history.replaceState(null,'',url)
  document.title=apps[tab][1]+' | Marques Consultoria Estratégica'
+  window.MCEAnalytics?.page({tool:slugs[tab]})
  const a=apps[tab],state=states[tab],r=state.rows
  el('tabs').innerHTML=apps.map((x,i)=>'<button class="'+(i===tab?'active':'')+'" aria-pressed="'+(i===tab)+'" onclick="tab='+i+';render()">'+x[0]+'</button>').join('')
  el('tabs').querySelector('.active').scrollIntoView({block:'nearest',inline:'nearest'});el('title').textContent=a[1];el('desc').textContent=a[2];el('rules').textContent=a[5];const demoFile = ['Marques_Raio_X_Demo.xlsx', ...["MCE_Fluxo_de_Caixa_Demo.xlsx","MCE_DRE_Gerencial_Demo.xlsx","MCE_Formacao_de_Preco_Demo.xlsx","MCE_Fornecedores_Demo.xlsx"]][tab]
