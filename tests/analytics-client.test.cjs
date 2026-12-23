@@ -50,6 +50,9 @@ test('first-party client: affirmative consent, safe page URL, allowlist, virtual
  assert.equal(r.events().filter(e=>e.name==='view_item').length,5);
  assert.equal(r.events().filter(e=>e.name==='page_view').length,5);
  assert.equal(r.events().filter(e=>e.name==='demo_download').length,5);
+ assert.equal(r.window.MCEAnalytics.track('tool_analysis_completed',{tool_id:'fornecedores',row_name:'Fornecedor privado',amount:1000}),true);
+ assert.equal(r.events().filter(e=>e.name==='tool_analysis_completed').length,1);
+ assert.doesNotMatch(JSON.stringify(r.events()),/Fornecedor privado|row_name|amount/);
  assert.equal(r.events()[0].p.page_referrer,'https://linkedin.com/');
  assert.match(r.events()[0].p.page_location,/utm_source=linkedin/);
  assert.doesNotMatch(JSON.stringify(r.events()),/pii@example|private@test|invalido/);
@@ -77,4 +80,10 @@ test('first-party client: revoke stops new events and reloads without tags',asyn
  assert.equal(r.window['ga-disable-G-TEST12345'],true);
  assert.equal(r.window.MCEAnalytics.track('generate_lead',{lead_type:'contato'}),false);
  const next=await runtime('/',r.prefs);assert.equal(next.scripts().length,0);
+});
+
+test('tool simulator wires the analytics event only after successful render and closing the form',()=>{
+ const html=fs.readFileSync('public/ferramentas.html','utf8');
+ assert.equal((html.match(/\.track\('tool_analysis_completed'/g)||[]).length,1);
+ assert.match(html,/render\(\);el\('form'\)\.close\(\)\s+window\.MCEAnalytics\?\.track\('tool_analysis_completed',\{tool_id:slugs\[tab\]\}\)/);
 });

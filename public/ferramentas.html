@@ -167,6 +167,7 @@ el('run').onclick=()=>{try{
  if(tab===4&&(v[2]>v[1]||!v.slice(1).every(Number.isInteger)))fail(line+'confira a quantidade de entregas.')
  return [name,...v]})
  states[tab]={rows,days:t,initial:t,example:JSON.stringify(rows)===JSON.stringify(apps[tab][6])};render();el('form').close()
+ window.MCEAnalytics?.track('tool_analysis_completed',{tool_id:slugs[tab]})
  }catch(e){err(e)}}
 async function excel(buf){
  const data=new Uint8Array(buf),v=new DataView(buf),u=i=>v.getUint16(i,true),u4=i=>v.getUint32(i,true),dec=new TextDecoder(),files=new Map()
