@@ -336,29 +336,23 @@ export function AdvisorPlatform({radar}: {radar?: import("react").ReactNode}) {
           </fieldset><button disabled={contactBusy} className={`${primaryButtonClass} py-3 disabled:opacity-60 sm:col-span-2`}>{contactBusy ? 'Enviando...' : contactNeedsRetry ? 'Tentar novamente' : 'Enviar para a MCE'}</button></form>
       </section>}
 
-      <section aria-labelledby="mce-whatsapp-title" className="mx-auto max-w-7xl px-6 pt-5 lg:px-10">
-        <div className="relative overflow-hidden rounded-2xl border border-brand-gold/30 bg-gradient-to-br from-[#17283C] to-brand-night p-4 shadow-md shadow-black/15 sm:px-6 sm:py-4 lg:px-7">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between lg:gap-8">
-            <div className="min-w-0">
-              <div className="mb-2 inline-flex items-center gap-2 text-brand-gold">
-                <TrendingUp aria-hidden="true" className="h-4 w-4 stroke-[1.6]" />
-                <span className="text-sm font-semibold tracking-[0.14em]">MCE</span>
-                <span className="border-l border-brand-gold/35 pl-2 text-[10px] font-medium uppercase tracking-[0.12em]">Consultoria</span>
-              </div>
-              <h2 id="mce-whatsapp-title" className="text-lg font-light leading-tight text-brand-ivory sm:text-xl">Fale diretamente com um consultor</h2>
-              <a href="https://wa.me/5585991366433?s=p" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#438A70] bg-[#17664E] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#1C795B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold sm:w-auto"><MessageCircle aria-hidden="true" className="h-4 w-4 stroke-[1.8]" />Conversar no WhatsApp</a>
-            </div>
-            <div className="hidden shrink-0 flex-col items-center gap-1.5 sm:flex">
-              <a href="https://wa.me/5585991366433?s=p" target="_blank" rel="noopener noreferrer" aria-label="Abrir conversa com a MCE pelo WhatsApp" className="rounded-xl bg-white p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold">
-                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoCAIAAABkZftOAAAFdElEQVR4nO3dS45sJxBAQZfl/W+5vQCLARb5DlRHjFv1udVHDFLA5+fn5y/gz/q7/gDwGwkPAsKDgPAgIDwICA8CwoOA8CAgPAgIDwLCg4DwICA8CAgPAsKDgPAgIDwICA8CwoOA8CAgPAgIDwLCg4DwICA8CAgPAsKDgPAgIDwICA8CwoPAP9Nv8Pl8pt/iiNU9gavPP/33u059nl3V9502fW+kFQ8CwoOA8CAgPAgIDwLCg4DwIDA+x1uZnpOs7M6RXplHVfPGU7/jK/8Pp1jxICA8CAgPAsKDgPAgIDwICA8C2RxvZXp/2im7865Tc7DpedptXvl/2GXFg4DwICA8CAgPAsKDgPAgIDwIXDfHu830fq3duVy1/63ap/etrHgQEB4EhAcB4UFAeBAQHgSEBwFzvMNO7a/ju1nxICA8CAgPAsKDgPAgIDwICA8C183xXtnH9cq8bvo+wOr80tdZ8SAgPAgIDwLCg4DwICA8CAgPAtkc71v3oe3Ou3afw6l52ql53fS9f9/KigcB4UFAeBAQHgSEBwHhQUB4EPh8636nU07Nl07N8U69zu7rc5YVDwLCg4DwICA8CAgPAsKDgPAgML4fb/o8xun9b684tf/ttrnirlPPYXqeacWDgPAgIDwICA8CwoOA8CAgPAhk+/GqfW7T37c6Z7J6Dt86RzXHgy8kPAgIDwLCg4DwICA8CAgPAtl+vF3Tc6dTTs3TqnnjyvTneX2evMuKBwHhQUB4EBAeBIQHAeFBQHgQGJ/jTav23a3szoVO7WfbnQeeem6vzBtv2wdoxYOA8CAgPAgIDwLCg4DwICA8CIyfq3nb/rdTr7/inMk73TbvteJBQHgQEB4EhAcB4UFAeBAQHgSy+/FWbjuHc6WaT97G3PL/seJBQHgQEB4EhAcB4UFAeBAQHgSuux/v1P63U39/6rzK3dd/ZZ65q5rv3TZXtOJBQHgQEB4EhAcB4UFAeBAQHgTG53i33VN32xzp1OusPv/0PLD6XtPz3mlWPAgIDwLCg4DwICA8CAgPAsKDwHX78VZOzYtOfZ7b5kuvz7VWpufA7seDX0R4EBAeBIQHAeFBQHgQEB4Exud406b3cZ1yan/gqde5bS46fU7pSvV/YsWDgPAgIDwICA8CwoOA8CAgPAg8f67m9PmZ0+dJ3jZvPOWVuZz78eAXER4EhAcB4UFAeBAQHgSEB4HPK/Oiat41PXfaVZ3neWq/X/U8b/sdrXgQEB4EhAcB4UFAeBAQHgSEB4HxOV6132l67vTKfXS37UOb5lxNYEl4EBAeBIQHAeFBQHgQEB4Enj9Xc1d1HuYr9/jdNge77fmcYsWDgPAgIDwICA8CwoOA8CAgPAiMz/Fe2fe1Oxea3o83/dyqfXq3nQtaseJBQHgQEB4EhAcB4UFAeBAQHgTG53gr1Vxl+l64XdW9c9VzOPW73/Y6u6x4EBAeBIQHAeFBQHgQEB4EhAeBbI63Mj0f2/XK/XjTc7bb9hNOzzndjwdfSHgQEB4EhAcB4UFAeBAQHgSum+PdppoLVfsAT7ntHMsV+/HgFxEeBIQHAeFBQHgQEB4EhAcBc7w/5LZzOKffd9qp951+bitWPAgIDwLCg4DwICA8CAgPAsKDwHVzvNf3cU2fYzk9v5pWnYdZfd8VKx4EhAcB4UFAeBAQHgSEBwHhQeAzPTe7bX6yctsc6bb790657fk4VxN+EeFBQHgQEB4EhAcB4UFAeBAYn+MB/2XFg4DwICA8CAgPAsKDgPAgIDwICA8CwoOA8CAgPAgIDwLCg4DwICA8CAgPAsKDgPAgIDwICA8CwoOA8CAgPAgIDwLCg4DwICA8CAgPAsKDgPAgIDwI/Au9ABhZ1qfJ7QAAAABJRU5ErkJggg==" alt="QR Code para conversar com a MCE pelo WhatsApp" width={120} height={120} className="block h-[120px] w-[120px] rounded-md" />
-              </a>
-              <p className="text-[10px] text-brand-muted">Escaneie com a câmera do celular</p>
-            </div>
+      <footer className="mt-10 border-t border-brand-ivory/[0.05] px-6 py-9 text-center text-xs font-light text-brand-muted/90">
+        <p className="mce-signature text-brand-ivory/85">Marques Consultoria Estratégica</p>
+        <p className="mt-3">Gestão, finanças, operações e crescimento para pequenas e médias empresas.</p>
+        <div className="mx-auto mt-5 max-w-md border-t border-brand-ivory/[0.08] pt-4">
+          <p>Fale diretamente com um consultor</p>
+          <a href="https://wa.me/5585991366433?s=p" target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center justify-center gap-1.5 text-brand-gold transition-colors hover:text-brand-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold">
+            <MessageCircle aria-hidden="true" className="h-3.5 w-3.5 stroke-[1.6]" />
+            Conversar no WhatsApp
+          </a>
+          <div className="mt-2 hidden flex-col items-center gap-1.5 sm:flex">
+            <a href="https://wa.me/5585991366433?s=p" target="_blank" rel="noopener noreferrer" aria-label="Abrir conversa com a MCE pelo WhatsApp" className="rounded-md bg-white p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoCAIAAABkZftOAAAFdElEQVR4nO3dS45sJxBAQZfl/W+5vQCLARb5DlRHjFv1udVHDFLA5+fn5y/gz/q7/gDwGwkPAsKDgPAgIDwICA8CwoOA8CAgPAgIDwLCg4DwICA8CAgPAsKDgPAgIDwICA8CwoOA8CAgPAgIDwLCg4DwICA8CAgPAsKDgPAgIDwICA8CwoPAP9Nv8Pl8pt/iiNU9gavPP/33u059nl3V9502fW+kFQ8CwoOA8CAgPAgIDwLCg4DwIDA+x1uZnpOs7M6RXplHVfPGU7/jK/8Pp1jxICA8CAgPAsKDgPAgIDwICA8C2RxvZXp/2im7865Tc7DpedptXvl/2GXFg4DwICA8CAgPAsKDgPAgIDwIXDfHu830fq3duVy1/63ap/etrHgQEB4EhAcB4UFAeBAQHgSEBwFzvMNO7a/ju1nxICA8CAgPAsKDgPAgIDwICA8C183xXtnH9cq8bvo+wOr80tdZ8SAgPAgIDwLCg4DwICA8CAgPAtkc71v3oe3Ou3afw6l52ql53fS9f9/KigcB4UFAeBAQHgSEBwHhQUB4EPh8636nU07Nl07N8U69zu7rc5YVDwLCg4DwICA8CAgPAsKDgPAgML4fb/o8xun9b684tf/ttrnirlPPYXqeacWDgPAgIDwICA8CwoOA8CAgPAhk+/GqfW7T37c6Z7J6Dt86RzXHgy8kPAgIDwLCg4DwICA8CAgPAtl+vF3Tc6dTTs3TqnnjyvTneX2evMuKBwHhQUB4EBAeBIQHAeFBQHgQGJ/jTav23a3szoVO7WfbnQeeem6vzBtv2wdoxYOA8CAgPAgIDwLCg4DwICA8CIyfq3nb/rdTr7/inMk73TbvteJBQHgQEB4EhAcB4UFAeBAQHgSy+/FWbjuHc6WaT97G3PL/seJBQHgQEB4EhAcB4UFAeBAQHgSuux/v1P63U39/6rzK3dd/ZZ65q5rv3TZXtOJBQHgQEB4EhAcB4UFAeBAQHgTG53i33VN32xzp1OusPv/0PLD6XtPz3mlWPAgIDwLCg4DwICA8CAgPAsKDwHX78VZOzYtOfZ7b5kuvz7VWpufA7seDX0R4EBAeBIQHAeFBQHgQEB4Exud406b3cZ1yan/gqde5bS46fU7pSvV/YsWDgPAgIDwICA8CwoOA8CAgPAg8f67m9PmZ0+dJ3jZvPOWVuZz78eAXER4EhAcB4UFAeBAQHgSEB4HPK/Oiat41PXfaVZ3neWq/X/U8b/sdrXgQEB4EhAcB4UFAeBAQHgSEB4HxOV6132l67vTKfXS37UOb5lxNYEl4EBAeBIQHAeFBQHgQEB4Enj9Xc1d1HuYr9/jdNge77fmcYsWDgPAgIDwICA8CwoOA8CAgPAiMz/Fe2fe1Oxea3o83/dyqfXq3nQtaseJBQHgQEB4EhAcB4UFAeBAQHgTG53gr1Vxl+l64XdW9c9VzOPW73/Y6u6x4EBAeBIQHAeFBQHgQEB4EhAeBbI63Mj0f2/XK/XjTc7bb9hNOzzndjwdfSHgQEB4EhAcB4UFAeBAQHgSum+PdppoLVfsAT7ntHMsV+/HgFxEeBIQHAeFBQHgQEB4EhAcBc7w/5LZzOKffd9qp951+bitWPAgIDwLCg4DwICA8CAgPAsKDwHVzvNf3cU2fYzk9v5pWnYdZfd8VKx4EhAcB4UFAeBAQHgSEBwHhQeAzPTe7bX6yctsc6bb790657fk4VxN+EeFBQHgQEB4EhAcB4UFAeBAYn+MB/2XFg4DwICA8CAgPAsKDgPAgIDwICA8CwoOA8CAgPAgIDwLCg4DwICA8CAgPAsKDgPAgIDwICA8CwoOA8CAgPAgIDwLCg4DwICA8CAgPAsKDgPAgIDwI/Au9ABhZ1qfJ7QAAAABJRU5ErkJggg==" alt="QR Code para conversar com a MCE pelo WhatsApp" width={120} height={120} className="block h-[120px] w-[120px] rounded-sm" />
+            </a>
+            <p>Escaneie com a câmera do celular</p>
           </div>
         </div>
-      </section>
-
-      <footer className="mt-10 border-t border-brand-ivory/[0.05] px-6 py-9 text-center text-xs font-light text-brand-muted/90"><p className="mce-signature text-brand-ivory/85">Marques Consultoria Estratégica</p><p className="mt-3">Gestão, finanças, operações e crescimento para pequenas e médias empresas.</p></footer>
+      </footer>
     </main>
   );
 }
