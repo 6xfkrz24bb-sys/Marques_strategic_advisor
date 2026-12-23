@@ -1,5 +1,147 @@
 [
   {
+    "date": "2026-12-23",
+    "title": "Brent cai 3,46% e prévia da inflação acelera para 0,67% em dezembro",
+    "lead": "O Brent para fevereiro de 2027 fechou em queda de 3,46%, a US$ 90,65 por barril, e o dólar PTAX de venda recuou 0,12%, a R$ 5,6568. A prévia da inflação acelerou de 0,22% em novembro para 0,67% em dezembro e encerrou 2026 em 5,08%. Com a Selic em 13,75% ao ano, financiar estoque continua oneroso, e o recuo do petróleo pode demorar a chegar ao diesel. Para PMEs, vale negociar a validade das cotações de janeiro e aprovar compras antecipadas quando o desconto cobrir o custo do capital e o risco de giro.",
+    "data": [
+      [
+        "Dólar · PTAX venda",
+        "R$ 5,6568",
+        "−0,12% ante 22 dez · por US$ 1",
+        "23 dez 2026 · fechamento",
+        "BCB",
+        "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial=%2712-22-2026%27&@dataFinalCotacao=%2712-23-2026%27&$format=json"
+      ],
+      [
+        "Brent · fevereiro/27",
+        "US$ 90,65/barril",
+        "−3,46% ante o fechamento anterior",
+        "23 dez 2026 · fechamento",
+        "Xinhua via NAMPA",
+        "https://www.nampa.org/text/23097584"
+      ],
+      [
+        "Diesel B S10",
+        "R$ 7,05/L",
+        "−0,84% na semana · média nacional de revenda",
+        "13 a 19 dez 2026 · última semana divulgada",
+        "ANP",
+        "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-51.pdf#page=6"
+      ],
+      [
+        "Trigo · Paraná",
+        "R$ 1.598,13/t",
+        "−0,07% no dia · preço médio Cepea/Esalq",
+        "22 dez 2026 · último fechamento confirmado",
+        "Cepea/Esalq via Notícias Agrícolas",
+        "https://www.noticiasagricolas.com.br/cotacoes/trigo/preco-medio-do-trigo-cepea-esalq"
+      ],
+      [
+        "Selic · meta",
+        "13,75% a.a.",
+        "Mantida pelo Copom · taxa vigente",
+        "9 dez 2026 · decisão",
+        "BCB",
+        "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=09/12/2026&dataFinal=23/12/2026"
+      ],
+      [
+        "IPCA",
+        "0,36%",
+        "No mês · 4,82% em 12 meses",
+        "Nov 2026 · realizado",
+        "IBGE via Agência Gov",
+        "https://agenciagov.ebc.com.br/noticias/202612/inflacao-fica-em-0-36-em-novembro"
+      ],
+      [
+        "IPCA-15",
+        "0,67%",
+        "No mês · 5,08% no ano · prévia da inflação",
+        "Dez 2026 · divulgado em 23 dez",
+        "IBGE via Ministério da Fazenda",
+        "https://www.gov.br/fazenda/pt-br/central-de-conteudo/publicacoes/conjuntura-economica/inflacao/2026/informativo-ipca-15-dez2026.html"
+      ],
+      [
+        "IGP-M",
+        "1,24%",
+        "No mês · 6,26% em 12 meses",
+        "Nov 2026 · realizado",
+        "FGV IBRE",
+        "https://portalibre.fgv.br/press-releases/igp-m-de-novembro-de-2026"
+      ],
+      [
+        "PIB · 3º tri 2026",
+        "−0,4%",
+        "Ante o 2º tri, com ajuste sazonal · +1,1% ante o 3º tri de 2025",
+        "3º tri 2026 · realizado",
+        "IBGE",
+        "https://ftp.ibge.gov.br/Contas_Nacionais/Contas_Nacionais_Trimestrais/Fasciculo_Indicadores_IBGE/pib-vol-val_202603caderno.pdf#page=4"
+      ],
+      [
+        "PIB 2027 · Focus",
+        "0,60%",
+        "Mediana das projeções · 0,70% uma semana antes",
+        "Focus de 18 dez 2026",
+        "BCB",
+        "https://www.bcb.gov.br/content/focus/focus/R20261218.pdf#page=1"
+      ],
+      [
+        "IPCA 2027 · Focus",
+        "5,38%",
+        "Mediana das projeções · 5,32% uma semana antes",
+        "Focus de 18 dez 2026",
+        "BCB",
+        "https://www.bcb.gov.br/content/focus/focus/R20261218.pdf#page=1"
+      ],
+      [
+        "INCT-F · carga fracionada",
+        "0,35%",
+        "No mês · 8,41% em 12 meses",
+        "Nov 2026 · último dado divulgado",
+        "NTC&Logística / DECOPE",
+        "https://www.portalntc.org.br/wp-content/uploads/Relatorio-do-indice-do-TRC_1126.pdf"
+      ],
+      [
+        "INCT-L · carga lotação",
+        "0,66%",
+        "No mês · 5,38% em 12 meses",
+        "Nov 2026 · último dado divulgado",
+        "NTC&Logística / DECOPE",
+        "https://www.portalntc.org.br/wp-content/uploads/Relatorio-do-indice-do-TRC_1126.pdf"
+      ],
+      [
+        "ANTT · piso mínimo",
+        "R$ 7,33/L",
+        "Diesel S10 de referência · Portaria SUROC 22/2026",
+        "Desde 30 set 2026",
+        "ANTT",
+        "https://anttlegis.antt.gov.br/action/ActionDatalegis.php?acao=abrirTextoAto&cod_menu=7817&cod_modulo=161&link=S&numeroAto=00000022&orgao=SUROC%2FANTT%2FMT&seqAto=000&tipo=POR&valorAno=2026"
+      ],
+      [
+        "Cabotagem · contêineres",
+        "480,6 mil TEUs",
+        "+3,0% ante o 3º tri de 2025 · volume doméstico −1,9%",
+        "3º tri 2026 · último dado trimestral confirmado",
+        "Ministério de Portos e Aeroportos",
+        "https://www.gov.br/portos-e-aeroportos/pt-br/assuntos/noticias/2026/12/movimentacao-de-conteineres-na-cabotagem-cresce-3-no-terceiro-trimestre-de-2026"
+      ]
+    ],
+    "actions": [
+      [
+        "Compras",
+        "Peça duas propostas para os insumos dolarizados mais relevantes, com preço, validade e regra cambial por escrito. Compare o custo em reais com o câmbio efetivo do banco antes de fechar."
+      ],
+      [
+        "Caixa e estoque",
+        "Para os cinco itens de maior valor em estoque, simule a venda 15 dias depois do previsto. Aprove a antecipação se o desconto cobrir o custo do crédito no período e a margem continuar dentro da meta."
+      ],
+      [
+        "Contratação de frete",
+        "Recalcule o piso aplicável nas três rotas rodoviárias de maior gasto. Na rota mais longa que tenha alternativa marítima, cote o custo porta a porta e monetize os dias extras de estoque em trânsito."
+      ]
+    ],
+    "freight": "A média de revenda do diesel S10 da ANP ficou em R$ 7,05/L, 3,82% abaixo dos R$ 7,33/L de referência da tabela da ANTT. Ao cotar carga lotação, calcule o piso aplicável com a tabela vigente, a distância, o tipo de carga e os eixos. Na revisão contratual, confira o índice previsto para a operação. Em novembro, o INCT-L subiu 0,66% e o INCT-F, 0,35%. Na cabotagem, o volume total em contêineres avançou 3,0% no 3º trimestre ante um ano antes, enquanto o volume doméstico recuou 1,9%. Compare coleta, entrega, taxas portuárias, prazo e capital em trânsito antes de decidir pela troca de modal. Desde a edição anterior, o trigo passa a refletir o fechamento de 22 de dezembro. Diesel semanal, Selic, IPCA mensal, IGP-M, PIB, Focus, INCT, piso da ANTT e cabotagem mantêm os períodos indicados."
+  },
+  {
     "date": "2026-12-22",
     "title": "PTAX recua, Brent sobe 3,1% e fretes seguem pressionados pelos custos",
     "lead": "O dólar PTAX recuou a R$ 5,6635, mas o Brent fevereiro/27 avançou cerca de 3,1% no dia, combinação que reduz parte do risco cambial sem aliviar o custo energético. O diesel S10 permanece na média semanal de R$ 7,05/L, enquanto Selic de 13,75% e IPCA de 4,82% em 12 meses mantêm o caixa pressionado. Para PMEs, a decisão central é preservar margem e liquidez: rever exposição a combustível, evitar estoque financiado sem giro comprovado e usar cenários de frete que separem piso ANTT, reajuste por INCT e custos de longa distância.",
