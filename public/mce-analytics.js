@@ -59,7 +59,7 @@
     const campaigns = {
       utm_source: ['google','linkedin','instagram','facebook','youtube','whatsapp','newsletter','mce'],
       utm_medium: ['organic','social','cpc','email','referral','paid_social'],
-      utm_campaign: ['radar','mce','ferramentas','estoque','fluxo-de-caixa','dre','precos','fornecedores']
+      utm_campaign: ['radar','mce','ferramentas','estoque','fluxo-de-caixa','dre','precos','fornecedores','prospeccao_jan_2027']
     };
     for (const [key, values] of Object.entries(campaigns)) {
       const value = query.get(key)?.toLowerCase();
@@ -90,6 +90,7 @@
     if (name === 'tool_analysis_completed' && sku) return { tool_id: sku };
     if (name === 'checkout_click' && sku) return { tool_id: sku, checkout_provider: 'kiwify', currency: 'BRL', listed_price: 79.9 };
     if (name === 'radar_pdf_download' && isDate(p.edition_date)) return { edition_date: p.edition_date, file_type: 'pdf' };
+    if (name === 'whatsapp_click' && ['footer_link','footer_qr'].includes(p.placement)) return { placement: p.placement };
     if (name === 'generate_lead' && allowedLeadTypes.includes(p.lead_type)) return { lead_type: p.lead_type };
     return null; // No browser purchase/refund, free-form strings, identifiers or form data.
   }

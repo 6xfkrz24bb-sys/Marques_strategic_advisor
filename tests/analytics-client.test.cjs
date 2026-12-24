@@ -87,3 +87,33 @@ test('tool simulator wires the analytics event only after successful render and 
  assert.equal((html.match(/\.track\('tool_analysis_completed'/g)||[]).length,1);
  assert.match(html,/render\(\);el\('form'\)\.close\(\)\s+window\.MCEAnalytics\?\.track\('tool_analysis_completed',\{tool_id:slugs\[tab\]\}\)/);
 });
+
+test('WhatsApp: no event without consent; allowlisted placement only; no false lead',async()=>{
+ const r=await runtime('/?utm_source=mce&utm_medium=email&utm_campaign=prospeccao_jan_2027&email=private@example.test');
+ assert.equal(r.window.MCEAnalytics.track('whatsapp_click',{placement:'footer_link'}),false);
+ r.banner.click('accept');
+ assert.equal(r.window.MCEAnalytics.track('whatsapp_click',{placement:'footer_link',phone:'private-phone',email:'private@example.test'}),true);
+ assert.equal(r.window.MCEAnalytics.track('whatsapp_click',{placement:'footer_qr'}),true);
+ assert.equal(r.window.MCEAnalytics.track('whatsapp_click',{placement:'arbitrary-private-text'}),false);
+ const events=r.events().filter(e=>e.name==='whatsapp_click');
+ assert.equal(events.length,2);
+ assert.deepEqual(events.map(e=>e.p.placement),['footer_link','footer_qr']);
+ assert.doesNotMatch(JSON.stringify(events),/private-phone|private@example|arbitrary-private-text|wa\.me/);
+ assert.match(events[0].p.page_location,/utm_campaign=prospeccao_jan_2027/);
+ assert.equal(r.events().filter(e=>e.name==='generate_lead').length,0);
+ r.banner.click('reject');
+ assert.equal(r.window.MCEAnalytics.track('whatsapp_click',{placement:'footer_link'}),false);
+});
+test('public WhatsApp links and current Radar download label retain analytics hooks',()=>{
+ const candidate=fs.readFileSync('components/AdvisorPlatform.tsx','utf8');
+ const footer=candidate.slice(candidate.indexOf('<footer'),candidate.indexOf('</footer>')+9);
+ assert.equal((footer.match(/trackAnalytics\('whatsapp_click'/g)||[]).length,2);
+ assert.match(footer,/href="https:\/\/wa\.me\/5585991366433\?s=p"[^\n]*placement: 'footer_link'/);
+ assert.match(footer,/href="https:\/\/wa\.me\/5585991366433\?s=p"[^\n]*placement: 'footer_qr'/);
+ assert.match(footer,/src="data:image\/png;base64,/);
+ const radar=fs.readFileSync('app/radar/Actions.tsx','utf8');
+ assert.match(radar,/Baixar relatório completo em PDF/);
+ assert.match(radar,/data-mce-radar-day=\{day\}/);
+ assert.match(radar,/trackAnalytics\('radar_pdf_download'/);
+ assert.match(radar,/X-MCE-New-Reader/);
+});

@@ -1,6 +1,6 @@
 import { createSign } from 'node:crypto';
 
-const eventNames = ['page_view','view_item','radar_view','tool_analysis_completed','demo_download','radar_pdf_download','generate_lead','checkout_click','purchase','refund'];
+const eventNames = ['page_view','view_item','radar_view','tool_analysis_completed','demo_download','radar_pdf_download','generate_lead','whatsapp_click','checkout_click','purchase','refund'];
 const b64 = (value:object) => Buffer.from(JSON.stringify(value)).toString('base64url');
 let cache:{accessToken:string,until:number,key:string}|undefined;
 async function googleToken(email:string,key:string) {

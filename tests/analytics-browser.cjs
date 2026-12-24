@@ -11,10 +11,11 @@ before(async()=>{browser=await chromium.launch({executablePath:process.env.CHROM
 after(async()=>{await browser?.close();});
 async function session(viewport={width:1280,height:900}){
  const context=await browser.newContext({viewport,acceptDownloads:true,serviceWorkers:'block'});
- const network=[],checkout=[],captured=[];
+ const network=[],checkout=[],whatsapp=[],captured=[];
  await context.exposeFunction('captureAnalyticsEvent',v=>captured.push(v));
  await context.route('**/*',async route=>{
   const u=new URL(route.request().url());
+  if(u.origin===origin && u.pathname==='/api/kiwify')return route.fulfill({json:Object.fromEntries(['estoque','fluxo-de-caixa','dre','precos','fornecedores'].map((sku,i)=>[sku,'https://pay.kiwify.com.br/TestOffer'+i]))});
   if(u.origin===origin)return route.continue();
   if(u.hostname==='www.googletagmanager.com'){
    network.push(u.href);
@@ -30,11 +31,12 @@ async function session(viewport={width:1280,height:900}){
     window.gtag=function(...a){original(...a);apply(a)}
    })();`});
   }
+  if(u.hostname==='wa.me'){whatsapp.push(u.href);return route.fulfill({contentType:'text/html',body:'<h1>WHATSAPP SIMULADO</h1>'});}
   if(u.hostname==='pay.kiwify.com.br'){checkout.push(u.href);return route.fulfill({contentType:'text/html',body:'<h1>CHECKOUT SIMULADO — nenhum pagamento</h1>'});}
   return route.abort();
  });
  const page=await context.newPage();
- return {context,page,network,checkout,captured};
+ return {context,page,network,checkout,whatsapp,captured};
 }
 async function events(page){return page.evaluate(()=>Array.from(window.dataLayer||[]).map(a=>Array.from(a)).filter(a=>a[0]==='event').map(a=>({name:a[1],p:a[2]})));}
 const button=(page,label)=>page.getByRole('button',{name:label,exact:true});
@@ -73,7 +75,7 @@ test('home and Radar: consent, safe URLs, navigation, PDF events, distinct new r
   let newReader=true;
   await s.page.route('**/api/radar/pdf',r=>r.fulfill({status:200,contentType:'application/pdf',headers:{'X-MCE-New-Reader':String(newReader)},body:'%PDF-1.4\n% offline fixture\n'}));
   for(let i=0;i<2;i++){
-   await s.page.getByRole('button',{name:'Baixar PDF grátis · Cadastro'}).click();
+   await s.page.getByRole('button',{name:'Baixar relatório completo em PDF'}).click();
    await s.page.locator('input[name=name]').fill('Pessoa Fictícia');await s.page.locator('input[name=email]').fill('private@example.test');
    const d=s.page.waitForEvent('download');await s.page.getByRole('button',{name:'Cadastrar e baixar PDF'}).click();await d;
    await s.page.getByText('PDF gerado. Confira os downloads do navegador.').waitFor();newReader=false;
@@ -126,5 +128,47 @@ test('mobile: banner fits, revoke consent, no reload of Google; private routes n
   assert.ok(await s.page.locator('main').getByText('—',{exact:true}).count()>=12);
   await s.page.goto(origin+'/?payment=success&payment_id=123');await s.page.waitForTimeout(350);
   assert.equal(s.network.length,count);assert.deepEqual(await events(s.page),[]);
+ }finally{await s.context.close();}
+});
+
+test('WhatsApp: native links and QR image remain usable; only consented clicks counted',async()=>{
+ const s=await session();try{
+  await s.page.goto(origin+'/?utm_source=mce&utm_medium=email&utm_campaign=prospeccao_jan_2027');await banner(s.page);
+  const footer=s.page.locator('footer');const link=footer.getByRole('link',{name:'Conversar no WhatsApp'});
+  const qr=footer.getByRole('link',{name:'Abrir conversa com a MCE pelo WhatsApp'});
+  await button(s.page,'Rejeitar opcionais').click();
+  let popup=s.context.waitForEvent('page');await link.click();let opened=await popup;await opened.getByText('WHATSAPP SIMULADO').waitFor();await opened.close();
+  assert.deepEqual(await events(s.page),[]);assert.equal(s.network.length,0);
+  await button(s.page,'Preferências de cookies').click();await button(s.page,'Aceitar opcionais').click();
+  await s.page.waitForFunction(()=>window.dataLayer?.length>3);
+  for(const target of [link,qr]){popup=s.context.waitForEvent('page');await target.click();opened=await popup;await opened.getByText('WHATSAPP SIMULADO').waitFor();await opened.close();}
+  const e=(await events(s.page)).filter(x=>x.name==='whatsapp_click');
+  assert.deepEqual(e.map(x=>x.p.placement),['footer_link','footer_qr']);
+  assert.doesNotMatch(JSON.stringify(e),/wa\.me|5585991366433/);
+  assert.match(e[0].p.page_location,/utm_campaign=prospeccao_jan_2027/);
+  assert.ok(!(await events(s.page)).some(x=>x.name==='generate_lead'));
+ }finally{await s.context.close();}
+});
+
+test('contact: only a confirmed registration counts; synthetic response and no CRM or email',async()=>{
+ const s=await session();try{
+  await s.page.goto(origin+'/?contato=geral');await banner(s.page);
+  await button(s.page,'Aceitar opcionais').click();
+  let calls=0;
+  await s.page.route('**/api/contact',r=>{
+   calls++;
+   return r.fulfill(calls===1?{status:400,json:{ok:false,error:'Erro de teste'}}:{status:200,json:{ok:true,id:'5f514242-fa0a-4a19-9d0b-9325aa68ee01',notificationStatus:'failed',emailSent:false}});
+  });
+  await s.page.getByPlaceholder('Seu nome *').fill('Pessoa Fictícia');
+  await s.page.getByPlaceholder('Seu e-mail *').fill('private@example.test');
+  await s.page.getByPlaceholder('Assunto *').fill('Assunto fictício');
+  await s.page.getByPlaceholder('Conte um pouco sobre o desafio da empresa *').fill('Mensagem fictícia');
+  await button(s.page,'Enviar para a MCE').click();await s.page.getByText('Erro de teste').waitFor();
+  assert.ok(!(await events(s.page)).some(x=>x.name==='generate_lead'));
+  await button(s.page,'Enviar para a MCE').click();
+  await s.page.getByText('Mensagem registrada. A notificação por e-mail ainda não foi confirmada.').waitFor();
+  const es=(await events(s.page)).filter(x=>x.name==='generate_lead');
+  assert.equal(calls,2);assert.equal(es.length,1);assert.equal(es[0].p.lead_type,'contato');
+  assert.doesNotMatch(JSON.stringify(es),/private@example|Pessoa Fictícia|Mensagem fictícia/);
  }finally{await s.context.close();}
 });
