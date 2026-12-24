@@ -117,3 +117,33 @@ test('public WhatsApp links and current Radar download label retain analytics ho
  assert.match(radar,/trackAnalytics\('radar_pdf_download'/);
  assert.match(radar,/X-MCE-New-Reader/);
 });
+
+test('Radar waits for canonical date and counts one view per actual edition, never hydration/repeated callbacks',async()=>{
+ const r=await runtime('/radar');
+ r.banner.click('accept');
+ assert.equal(r.events().filter(e=>e.name==='page_view').length,0);
+ const config=Array.from(r.window.dataLayer,a=>Array.from(a)).find(a=>a[0]==='config');
+ assert.equal(config[2].send_page_view,false);
+ r.window.MCEAnalytics.page({edition:'2026-12-23'});
+ r.window.MCEAnalytics.page({edition:'2026-12-23'});
+ assert.equal(r.events().filter(e=>e.name==='page_view').length,1);
+ assert.equal(r.events().filter(e=>e.name==='radar_view').length,1);
+ r.window.MCEAnalytics.page({edition:'2026-12-22'});
+ assert.equal(r.events().filter(e=>e.name==='page_view').length,2);
+ assert.equal(r.events().filter(e=>e.name==='radar_view').length,2);
+});
+test('preview checkout is internal, optional, and can never create a purchase or attribution request',async()=>{
+ const r=await runtime('/ferramentas.html?analise=dre');
+ const fixture='/api/analytics/test-checkout?tool=dre';
+ await r.window.MCEAnalytics.checkout(fixture,'dre');
+ assert.equal(r.nav[0],fixture);
+ assert.equal(r.events().length,0);
+ r.banner.click('accept');
+ await r.window.MCEAnalytics.checkout(fixture,'dre');
+ assert.equal(r.nav[1],fixture);
+ assert.equal(r.events().filter(e=>e.name==='checkout_click').length,1);
+ assert.equal(r.events().filter(e=>e.name==='purchase').length,0);
+ assert.equal(r.requests.filter(x=>x[0]==='/api/analytics/checkout').length,0);
+ await r.window.MCEAnalytics.checkout('/api/analytics/test-checkout?tool=estoque','dre');
+ assert.equal(r.nav.length,2);
+});

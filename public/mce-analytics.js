@@ -107,7 +107,9 @@
   function page(next = {}) {
     context = { ...next };
     const current = getPage();
-    if (!current || !activeGA || !allowedNow('analytics') || current.key === lastPage) return;
+    // Wait for the canonical edition before counting Radar; hydration must not create a second pageview.
+    if (!current || !activeGA || !allowedNow('analytics') || current.key === lastPage ||
+        (location.pathname === '/radar' && !current.data.edition_date)) return;
     const previous = lastLocation || safeReferrer();
     pageReferrer = previous;
     command('set', { page_location: current.url, page_title: current.title, page_referrer: previous });
@@ -140,6 +142,7 @@
     command('set', { page_location: current.url, page_title: current.title, page_referrer: safeReferrer(),
       allow_google_signals:false, allow_ad_personalization_signals:false, url_passthrough:false });
     command('js', new Date());
+    // Manual pageviews require history/automatic detection disabled in the destination Google tag too.
     if (activeGA) command('config', cfg.gaId, {
       send_page_view:false, allow_google_signals:false, allow_ad_personalization_signals:false,
       ...(cfg.debug ? { debug_mode:true } : {})
@@ -232,7 +235,11 @@
     command('get', cfg.gaId, 'client_id', id => { clearTimeout(timer); resolve(/^\d{1,20}\.\d{1,20}$/.test(id) ? id : null); });
   });
   async function checkout(url, sku) {
-    if (!isSku(sku) || !/^https:\/\/pay\.kiwify\.com\.br\/[a-zA-Z0-9_-]+$/.test(url)) return;
+    if (!isSku(sku)) return;
+    const fixture = url === '/api/analytics/test-checkout?tool=' + sku;
+    if (!fixture && !/^https:\/\/pay\.kiwify\.com\.br\/[a-zA-Z0-9_-]+$/.test(url)) return;
+    // The internal preview route returns 404 in production. It cannot create an order or contact Kiwify.
+    if (fixture && cfg?.debug !== true) { location.assign(url); return; }
     let destination = url;
     const tracking = new Promise(resolve => {
       const done = () => resolve();
@@ -240,7 +247,7 @@
       send('checkout_click', parameters('checkout_click', {tool_id:sku}), () => { clearTimeout(timer); done(); });
     });
     const matching = (async () => {
-      if (!cfg?.purchaseAttribution || !activeGA || !allowedNow('analytics')) return;
+      if (fixture || !cfg?.purchaseAttribution || !activeGA || !allowedNow('analytics')) return;
       const client = await getClient();
       if (!client || !allowedNow('analytics')) return;
       try {

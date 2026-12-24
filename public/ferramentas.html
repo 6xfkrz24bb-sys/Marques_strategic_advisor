@@ -37,14 +37,15 @@ fetch('/api/kiwify',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(data=>{
 }).catch(()=>{})
 function checkout(){
  const link=offers[slugs[tab]]
+ if(offers.test_mode===true)return link==='/api/analytics/test-checkout?tool='+slugs[tab]?link:null
  return /^https:\/\/pay\.kiwify\.com\.br\/[a-zA-Z0-9_-]+$/.test(link)&&Object.values(offers).filter(x=>x===link).length===1?link:null
 }
 function shop(){
  const selling=!!checkout()
  el('product').textContent=apps[tab][1]
  el('buy').disabled=!selling
- el('buy').textContent=selling?'Comprar por R$ 79,90':'Em breve'
- el('hint').textContent=selling?'Pagamento pela Kiwify. Após a aprovação, acesse sua área de membros para baixar a planilha.':'Vendas em preparação. A versão demo continua grátis.'
+ el('buy').textContent=selling?(offers.test_mode===true?'Simular checkout (teste)':'Comprar por R$ 79,90'):'Em breve'
+ el('hint').textContent=selling?(offers.test_mode===true?'Homologação: checkout fictício, sem cobrança ou envio à Kiwify.':'Pagamento pela Kiwify. Após a aprovação, acesse sua área de membros para baixar a planilha.'):'Vendas em preparação. A versão demo continua grátis.'
 }
 let redirecting=false
  el('buy').onclick=()=>{

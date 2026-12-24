@@ -7,7 +7,8 @@ export function analyticsConfig(url: URL, env: NodeJS.ProcessEnv = process.env) 
   const candidate = production && env.MCE_ANALYTICS_ENABLED === 'true'
     ? env.NEXT_PUBLIC_GA4_MEASUREMENT_ID
     : preview ? env.MCE_GA4_TEST_MEASUREMENT_ID : '';
-  const gaId = candidate && /^G-[A-Z0-9]{5,20}$/.test(candidate) ? candidate : '';
+  const gaId = candidate && /^G-[A-Z0-9]{5,20}$/.test(candidate) &&
+    (!preview || candidate !== env.NEXT_PUBLIC_GA4_MEASUREMENT_ID) ? candidate : '';
   const adsId = production && env.MCE_ANALYTICS_ENABLED === 'true' && env.MCE_ANALYTICS_ADS_ENABLED === 'true'
     ? 'AW-18130712066' : '';
   return { gaId, adsId, debug: preview, purchaseAttribution: Boolean(

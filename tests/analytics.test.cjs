@@ -79,3 +79,48 @@ test('migration has protected tables and atomic claim instead of storing custome
  assert.match(sql,/revoke execute[^;]+from public,anon,authenticated/i);assert.match(sql,/expires_at<=now\(\)/i);
  assert.doesNotMatch(sql,/\b(email|cpf|customer)\b/i);
 });
+
+const {analyticsFixturePreview,previewLeadResponse,radarFixtureMode,fixtureOffers,fixtureCheckoutResponse}=require('../lib/analytics-fixtures.ts');
+const fixtureEnv={VERCEL_ENV:'preview',MCE_ANALYTICS_TEST_ENABLED:'true',MCE_GA4_TEST_MEASUREMENT_ID:'G-TEST12345'};
+test('fixtures fail closed outside the designated preview, including same production ID',()=>{
+ assert.equal(analyticsFixturePreview(fixtureEnv),true);
+ for(const env of [{}, {...fixtureEnv,VERCEL_ENV:'production'}, {...fixtureEnv,MCE_ANALYTICS_TEST_ENABLED:'false'}, {...fixtureEnv,NEXT_PUBLIC_GA4_MEASUREMENT_ID:'G-TEST12345'}]){
+  assert.equal(analyticsFixturePreview(env),false);
+  assert.deepEqual(fixtureOffers(env),{});
+  assert.equal(fixtureCheckoutResponse(new Request('https://example.test/api/analytics/test-checkout?tool=dre'),env).status,404);
+ }
+ assert.equal(analyticsConfig(new URL('https://example.test'),{...fixtureEnv,NEXT_PUBLIC_GA4_MEASUREMENT_ID:'G-TEST12345'}).gaId,'');
+});
+test('only synthetic preview registration emails are accepted; no real database/email side effects',async()=>{
+ for(const email of ['mce-contato@example.test','mce-estoque@example.test','mce-diagnostico@example.test']){
+  const response=previewLeadResponse(email,order,fixtureEnv);
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('X-MCE-Test-Fixture'),'true');
+  assert.deepEqual(await response.json(),{ok:true,id:order,notificationStatus:'pending',emailSent:false});
+ }
+ assert.equal(previewLeadResponse('nonfixture@example.test',order,fixtureEnv).status,400);
+ assert.equal(previewLeadResponse('mce-contato@example.test','invalid',fixtureEnv).status,400);
+ assert.equal(previewLeadResponse('mce-contato@example.test',order,{VERCEL_ENV:'preview'}).status,503);
+ assert.equal(previewLeadResponse('mce-contato@example.test',order,{...fixtureEnv,VERCEL_ENV:'production'}),null);
+ assert.equal(radarFixtureMode('mce-radar-novo@example.test',fixtureEnv),'new');
+ assert.equal(radarFixtureMode('mce-radar-recorrente@example.test',fixtureEnv),'returning');
+ assert.equal(radarFixtureMode('nonfixture@example.test',fixtureEnv),'blocked');
+ assert.equal(radarFixtureMode('mce-radar-novo@example.test',{VERCEL_ENV:'production'}),'live');
+ const leadSource=fs.readFileSync('lib/lead-capture.ts','utf8');
+ assert.ok(leadSource.indexOf('if (fixture) return fixture;')<leadSource.indexOf('database = createAdminClient();') && leadSource.includes('if (fixture) return fixture;'));
+ const radarSource=fs.readFileSync('app/api/radar/pdf/route.ts','utf8');
+ assert.ok(radarSource.indexOf("if(fixture==='blocked')")<radarSource.indexOf("if(fixture==='live')"));
+ assert.match(radarSource,/if\(fixture==='live'\)\{\s+const \{data: inserted,error\}=await createAdminClient/);
+});
+test('five checkout fixtures stay on origin, never contact Kiwify, and are disabled in production',async()=>{
+ const offers=fixtureOffers(fixtureEnv);assert.equal(offers.test_mode,true);
+ const skus=['estoque','fluxo-de-caixa','dre','precos','fornecedores'];
+ assert.equal(new Set(skus.map(sku=>offers[sku])).size,5);
+ for(const sku of skus){
+  assert.equal(offers[sku],'/api/analytics/test-checkout?tool='+sku);
+  const response=fixtureCheckoutResponse(new Request('https://preview.example.test'+offers[sku]),fixtureEnv);
+  assert.equal(response.status,200);assert.equal(response.headers.get('X-MCE-Test-Fixture'),'true');
+  assert.match(await response.text(),/Não há cobrança, pedido ou solicitação à Kiwify/);
+ }
+ assert.equal(fixtureCheckoutResponse(new Request('https://preview.example.test/api/analytics/test-checkout?tool=invalid'),fixtureEnv).status,404);
+});

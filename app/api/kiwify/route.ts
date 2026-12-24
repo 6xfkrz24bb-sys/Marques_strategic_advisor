@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { fixtureOffers } from '@/lib/analytics-fixtures';
 export const dynamic='force-dynamic';
 const offers={
   "estoque": "https://pay.kiwify.com.br/xE0yD7p",
@@ -8,6 +9,7 @@ const offers={
   "fornecedores": "https://pay.kiwify.com.br/HyFRe6H"
 };
 export function GET(){
+ if(process.env.VERCEL_ENV==='preview')return NextResponse.json(fixtureOffers(),{headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
  const verified=process.env.MCE_KIWIFY_VERIFIED==='true';
  return NextResponse.json(verified?offers:{},{headers:{'Cache-Control':'no-store'}});
 }
