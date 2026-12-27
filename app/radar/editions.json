@@ -1,5 +1,632 @@
 [
   {
+    "date": "2026-12-27",
+    "title": "Lucro industrial da China desacelera e Brasil aguarda IGP-M e diesel em 29/12",
+    "lead": "O lucro das grandes empresas industriais da China cresceu 4,9% em novembro ante um ano antes, após alta de 20,1% em outubro, segundo dado divulgado neste domingo. No Brasil, a semana começa com o Focus em 28/12 e traz IGP-M, emprego e diesel em 29/12. O último diesel S10 nacional segue em R$ 7,05/L, abaixo da referência da ANTT de R$ 7,33/L. O ajuste do Brent de US$ 90,80/barril é do pregão de 24/12 para entrega em fevereiro de 2027. No frete da China ao Brasil, a Maersk anunciou aumento de US$ 500 no PSS de 40 pés a partir de 07/01, para US$ 2.000.",
+    "data": [
+      [
+        "China — lucro de grandes empresas industriais",
+        "+4,9%",
+        "Variação contra o mesmo mês de 2025. Outubro: +20,1%",
+        "Nov/2026, divulgado em 27/12",
+        "Instituto Nacional de Estatísticas da China",
+        "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261227_1966160.html"
+      ],
+      [
+        "China — lucro industrial acumulado",
+        "+14,8%",
+        "Variação em base comparável ante jan–nov/2025",
+        "Jan–nov/2026, divulgado em 27/12",
+        "Instituto Nacional de Estatísticas da China",
+        "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261227_1966160.html"
+      ],
+      [
+        "Brent futuro — entrega fev/2027",
+        "US$ 90,80/barril",
+        "+US$ 0,15 (+0,17%) no último pregão com ajuste verificado até o corte de domingo",
+        "Pregão de 24/12/2026",
+        "CME Group",
+        "https://www.cmegroup.com/markets/energy/crude-oil/brent-crude-oil-last-day/settlements?videoId=6396976412112"
+      ],
+      [
+        "PTAX de venda",
+        "R$ 5,6779/US$",
+        "+0,37% ante 23/12 (R$ 5,6568)",
+        "24/12/2026",
+        "Banco Central via Mesa do Dólar",
+        "https://mesadodolar.com.br/ptax/2026/12/24"
+      ],
+      [
+        "Trigo SRW Chicago — mar/2027",
+        "550,25 US¢/bushel",
+        "−3,00 US¢/bushel ante o pregão anterior",
+        "Pregão de 24/12/2026",
+        "CBOT via Whittaker Grain Analytics",
+        "https://whittakertec.com/futures/wheat/"
+      ],
+      [
+        "PIB real",
+        "−0,40%",
+        "Ante o trimestre anterior, com ajuste sazonal. Na comparação anual, +1,10%",
+        "3º trimestre de 2026",
+        "IBGE via Ministério da Fazenda",
+        "https://www.gov.br/fazenda/pt-br/central-de-conteudo/publicacoes/conjuntura-economica/atividade-economica/2026/informativo-pib-set2026.html"
+      ],
+      [
+        "Selic — meta vigente",
+        "13,75% a.a.",
+        "Mantida na decisão de 09/12",
+        "Vigente desde 10/12/2026",
+        "BCB/Copom",
+        "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=46470&tipo=Comunicado"
+      ],
+      [
+        "IPCA",
+        "+0,36%",
+        "Mensal. Em 12 meses, +4,82%. No ano até novembro, +4,47%",
+        "Nov/2026",
+        "IBGE",
+        "https://ftp.ibge.gov.br/Precos_Indices_de_Precos_ao_Consumidor/INPC/Fasciculo_Indicadores_IBGE/ipca-inpc_202611caderno.pdf#page=8"
+      ],
+      [
+        "IPCA-15",
+        "+0,67%",
+        "Mensal. Em 2026, +5,08%. Prévia com janela própria",
+        "Dez/2026, divulgado em 23/12",
+        "IBGE via Agência Brasil",
+        "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/ibge-previa-da-inflacao-sobe-067-em-dezembro"
+      ],
+      [
+        "IGP-M",
+        "+1,24%",
+        "Mensal. Em 12 meses, +6,26%. No ano até novembro, +6,28%",
+        "Nov/2026",
+        "FGV IBRE",
+        "https://portal.fgv.br/noticias/igp-m-novembro-2026"
+      ],
+      [
+        "INCT-L — lotação",
+        "+0,66%",
+        "Mensal. Em 12 meses, +5,38%",
+        "Nov/2026",
+        "NTC&Logística/DECOPE",
+        "https://www.portalntc.org.br/relatorio-mensal-do-indice-nacional-de-custos-do-transporte-inctf-e-inctl-novembro-26/"
+      ],
+      [
+        "INCT-F — fracionado",
+        "+0,35%",
+        "Mensal. Em 12 meses, +8,41%",
+        "Nov/2026",
+        "NTC&Logística/DECOPE",
+        "https://www.portalntc.org.br/relatorio-mensal-do-indice-nacional-de-custos-do-transporte-inctf-e-inctl-novembro-26/"
+      ],
+      [
+        "Diesel B S10 — revenda Brasil",
+        "R$ 7,05/L",
+        "−0,84% ante a semana anterior e +15,95% em 12 meses",
+        "13 a 19/12/2026",
+        "ANP, Síntese 51",
+        "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-51.pdf"
+      ],
+      [
+        "Diesel S10 — referência do piso ANTT",
+        "R$ 7,33/L",
+        "Última revenda nacional 3,82% abaixo da referência",
+        "Base de 20 a 26/09/2026",
+        "ANTT, Portaria SUROC 22/2026",
+        "https://www.gov.br/antt/pt-br/assuntos/cargas/politica-nacional-de-pisos-minimos-de-frete/indicador-do-oleo-diesel-s10"
+      ],
+      [
+        "PPI Abicom — diesel nos polos Petrobras",
+        "−62% e −R$ 2,02",
+        "Defasagem média divulgada. Denominador, unidade monetária e grau do diesel não explicitados no resumo",
+        "23/12/2026",
+        "SINDCOMB, com atribuição à Abicom",
+        "https://sindcomb.org.br/2026/12/23/sindcomb-noticias-quarta-feira-23-de-dezembro-de-2026/"
+      ],
+      [
+        "PPI Abicom — gasolina nos polos Petrobras",
+        "−12% e −R$ 0,37",
+        "Defasagem média divulgada. Denominador, unidade monetária e grau da gasolina não explicitados no resumo",
+        "23/12/2026",
+        "SINDCOMB, com atribuição à Abicom",
+        "https://sindcomb.org.br/2026/12/23/sindcomb-noticias-quarta-feira-23-de-dezembro-de-2026/"
+      ],
+      [
+        "PPI ANP — diesel A",
+        "R$ 5,60/L",
+        "Paridade estimada em reais por litro da agência, em série própria",
+        "11/12/2026",
+        "ANP, Síntese 51",
+        "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-51.pdf"
+      ],
+      [
+        "Drewry WCI — contêiner global",
+        "US$ 4.609/FEU",
+        "+6% na semana. Composto de rotas de contêiner de 40 pés",
+        "17/12/2026",
+        "Drewry",
+        "https://www.drewry.co.uk/trackers-and-indices/latest-trackers-and-indices/world-container-index-assessed-by-drewry"
+      ],
+      [
+        "FBX — contêiner global",
+        "US$ 3.706/FEU",
+        "+196 sobre o agregado semanal anterior. Contêiner de 40 pés",
+        "18/12/2026",
+        "Baltic Exchange/Freightos, semana 51",
+        "https://www.balticexchange.com/en/data-services/WeeklyRoundup/Container/News/2026/container-report-week-51.html"
+      ],
+      [
+        "BDI — granel seco global",
+        "3.248 pontos",
+        "−11 pontos no dia e +72,6% em 2026. Publicação em pausa até 03/01/2027",
+        "24/12/2026",
+        "Baltic Exchange via Reuters",
+        "https://www.maritimeprofessional.com/news/baltic-index-logs-second-consecutive-425297"
+      ],
+      [
+        "XSI-C — Ásia → costa leste sul-americana",
+        "US$ 6.232/FEU",
+        "+6,58% em sete dias e +75,80% em 30 dias. Índice regional",
+        "23/12/2026",
+        "Xeneta",
+        "https://www.xeneta.com/xsi"
+      ],
+      [
+        "XSI-C — Norte da Europa → costa leste sul-americana",
+        "US$ 678/FEU",
+        "−0,15% em sete dias e −13,08% em 30 dias. Índice regional",
+        "23/12/2026",
+        "Xeneta",
+        "https://www.xeneta.com/xsi"
+      ],
+      [
+        "Shanghai → Santos — 40GP",
+        "A partir de US$ 6.281/FEU",
+        "Indicação porto a porto, com validade exibida até 18/01/2027. Total com taxas depende da proposta",
+        "21/12/2026",
+        "RateSeek",
+        "https://www.rateseek.cn/en/fcl/cnsha-brssz"
+      ],
+      [
+        "Shanghai → Santos — 20GP",
+        "A partir de US$ 6.049/contêiner de 20 pés",
+        "Indicação porto a porto, com validade exibida até 18/01/2027",
+        "21/12/2026",
+        "RateSeek",
+        "https://www.rateseek.cn/en/fcl/cnsha-brssz"
+      ],
+      [
+        "VLSFO entregue — Santos",
+        "US$ 687,50/t métrica",
+        "Indicação do fornecedor de dados para combustível marítimo entregue",
+        "24/12/2026",
+        "OilPriceAPI",
+        "https://www.oilpriceapi.com/marine-fuel/santos"
+      ],
+      [
+        "VLSFO — Santos, série alternativa",
+        "US$ 830,25/t métrica",
+        "Leitura de outro provedor. Bases de preço não equalizadas",
+        "23/12/2026",
+        "OilMonster",
+        "https://www.oilmonster.com/bunker-fuel-prices/santos-vlsfo-price/239/146"
+      ],
+      [
+        "PSS Maersk — China → Brasil, aviso anterior",
+        "US$ 750/20 pés e US$ 1.500/40 pés",
+        "Carga seca. Aviso de 24/11 para origens incluindo a China",
+        "A partir de 10/12/2026 para China",
+        "Maersk",
+        "https://www.maersk.com/pt-br/news/articles/2026/11/24/peak-season-surcharge-pss-increase-far-east-asia-to-east-coast-south-america-x4fs"
+      ],
+      [
+        "PSS Maersk — China → Brasil, carga seca",
+        "US$ 1.000/20 pés e US$ 2.000/40 pés",
+        "Aviso de 24/12. Em relação ao aviso anterior, +US$ 250/20 pés e +US$ 500/40 pés. Vigência varia pela origem",
+        "A partir de 07/01/2027 para China",
+        "Maersk",
+        "https://www.maersk.com/news/articles/2026/12/24/pss-increase-far-east-asia-to-east-coast-south-america"
+      ],
+      [
+        "PSS Maersk — Brasil → Europa",
+        "US$ 200/seco e US$ 0/refrigerado por contêiner",
+        "Redução anunciada em 24/12 por direção de exportação. Rotas abrangidas no aviso",
+        "Data de cálculo de preço a partir de 01/01/2027",
+        "Maersk",
+        "https://www.maersk.com/news/articles/2026/12/24/pss-reduction-south-america-to-europe"
+      ],
+      [
+        "Cabotagem brasileira — contêineres",
+        "480,6 mil TEU",
+        "+3% ante o mesmo trimestre de 2025. Inclui feeder",
+        "3º trimestre de 2026",
+        "Ministério de Portos e Aeroportos, com dados da ABAC",
+        "https://www.gov.br/portos-e-aeroportos/pt-br/assuntos/noticias/2026/12/movimentacao-de-conteineres-na-cabotagem-cresce-3-no-terceiro-trimestre-de-2026"
+      ],
+      [
+        "Santos — atracação de contêineres",
+        "Janelas previstas em BTP e Embraport",
+        "Programação de domingo sujeita a alteração. A confirmação é operacional",
+        "27/12/2026",
+        "Autoridade Portuária de Santos",
+        "https://www.portodesantos.com.br/informacoes-operacionais/operacoes-portuarias/navegacao-e-movimento-de-navios/atracacoes-programadas/"
+      ],
+      [
+        "Tecon Santos — pátio e gates",
+        "Encerramento às 15h",
+        "Navios até 19h. Retomada às 7h de 01/01. Prontificação retorna às 7h de 04/01",
+        "Programação para 31/12/2026",
+        "Santos Brasil",
+        "https://www.santosbrasil.com.br/v2021/en/warning?id=2565&title=expediente-dos-feriados-de-natal-e-ano-novo-nas-unidades-do-estado-de-sao-paulo"
+      ],
+      [
+        "Venda de bunker Petrobras — feriado",
+        "Pausa em 31/12 e 01/01",
+        "Aviso de venda do fornecedor, publicado em 24/12. Confirme disponibilidade para o navio",
+        "Programação de 31/12/2026 a 01/01/2027",
+        "ENGINE",
+        "https://www.engine.online/news/petrobras-pauses-bunker-sales-over-christmas-and-new-year-holidays-85f9"
+      ],
+      [
+        "Focus — IPCA anual",
+        "5,20% em 2026 e 5,38% em 2027",
+        "Medianas de mercado. Projeção 2027 anterior de 5,32%",
+        "Base de 18/12, divulgado em 21/12/2026",
+        "BCB/Focus",
+        "https://www.bcb.gov.br/content/focus/focus/R20261218.pdf"
+      ],
+      [
+        "Focus — PIB anual",
+        "1,69% em 2026 e 0,60% em 2027",
+        "Medianas de mercado. Projeção 2027 anterior de 0,70%",
+        "Base de 18/12, divulgado em 21/12/2026",
+        "BCB/Focus",
+        "https://www.bcb.gov.br/content/focus/focus/R20261218.pdf"
+      ],
+      [
+        "Focus — IGP-M anual",
+        "6,77% em 2026 e 4,73% em 2027",
+        "Medianas de mercado",
+        "Base de 18/12, divulgado em 21/12/2026",
+        "BCB/Focus",
+        "https://www.bcb.gov.br/content/focus/focus/R20261218.pdf"
+      ],
+      [
+        "Focus — câmbio de referência",
+        "R$ 5,68 em 2026 e R$ 5,55 em 2027 por US$",
+        "Medianas de mercado para dezembro de cada ano",
+        "Base de 18/12, divulgado em 21/12/2026",
+        "BCB/Focus",
+        "https://www.bcb.gov.br/content/focus/focus/R20261218.pdf"
+      ],
+      [
+        "Focus — Selic ao fim de 2027",
+        "12,75% a.a.",
+        "Mediana de mercado, ante 13,00% na coleta anterior",
+        "Base de 18/12, divulgado em 21/12/2026",
+        "BCB/Focus",
+        "https://www.bcb.gov.br/content/focus/focus/R20261218.pdf"
+      ],
+      [
+        "Projeção do BCB — PIB anual",
+        "1,70% em 2026 e 0,70% em 2027",
+        "Projeção do Banco Central. Para 2027, anterior de 1,40%",
+        "Relatório de dezembro de 2026",
+        "BCB, Relatório de Política Monetária",
+        "https://www.bcb.gov.br/content/ri/relatorioinflacao/202612/rpm202612b2p.pdf"
+      ],
+      [
+        "Projeção EIA — Brent à vista",
+        "US$ 96 em 2026 e US$ 85 em 2027 por barril",
+        "Projeções de médias anuais da série à vista",
+        "08/12/2026",
+        "EIA, Short-Term Energy Outlook",
+        "https://www.eia.gov/pressroom/releases/press595.php"
+      ],
+      [
+        "Focus — próxima divulgação",
+        "N/D",
+        "Agenda prevista para 28/12. Última base disponível de 18/12",
+        "Consulta em 27/12/2026",
+        "Agenda econômica, Money Times",
+        "https://www.moneytimes.com.br/ultima-semana-de-2026-tem-dados-de-emprego-contas-publicas-e-inflacao-confira-a-agenda-jcav/"
+      ],
+      [
+        "IGP-M de dezembro",
+        "N/D",
+        "Divulgação prevista para 29/12 às 8h",
+        "Dez/2026",
+        "FGV IBRE",
+        "https://portalibre.fgv.br/sites/default/files/users/user2867/calendario-2026-2027-15122026-suep_para-sgeo-v3.pdf#page=8"
+      ],
+      [
+        "PNAD Contínua mensal",
+        "N/D",
+        "Divulgação prevista para 29/12",
+        "Referência de nov/2026",
+        "IBGE, calendário",
+        "https://www.ibge.gov.br/calendario-div.html"
+      ],
+      [
+        "Diesel B S10 — semana de Natal",
+        "N/D",
+        "A ANP adiou a publicação para 29/12/2026",
+        "20 a 26/12/2026",
+        "ANP, aviso de 24/12",
+        "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas"
+      ],
+      [
+        "Rotterdam → Santos — 40 pés",
+        "N/D",
+        "Tarifa pública com data, validade e escopo comparáveis não confirmada",
+        "Consulta em 27/12/2026",
+        "Globy, referência de consulta",
+        "https://pt.globy.com/freight-calculator/from-netherlands/to/brazil"
+      ],
+      [
+        "IPCA final e PIB anual de 2026",
+        "N/D",
+        "Fechamentos oficiais ainda não publicados no corte da edição",
+        "Consulta em 27/12/2026",
+        "IBGE, calendário de divulgações",
+        "https://www.ibge.gov.br/calendario-div.html"
+      ]
+    ],
+    "actions": [
+      [
+        "Rodoviário em 29/12",
+        "Atualize a média nacional do S10 quando a ANP publicar a semana de Natal. Verifique a referência e a tabela vigente antes de renegociar. Aplique o INCT pertinente e o fator de combustível previstos no contrato."
+      ],
+      [
+        "Reservas da Ásia",
+        "Peça o total para 20 e 40 pés, com PSS, BAF e taxas de origem e destino discriminados. Compare embarques com data de cálculo de preço antes e depois de 07/01 e confirme eventual regra de oferta spot."
+      ],
+      [
+        "Santos e bunker",
+        "Confirme cut-off, janela de gate, devolução, prazo livre e provisão de combustível antes dos feriados. A programação de atracação pode mudar."
+      ],
+      [
+        "Orçamento e estoques",
+        "Atualize cenários com o Focus de 28/12 e o IGP-M de 29/12. Cruze volume, tempo em trânsito e custo do capital. Para trigo, compare fornecedor local e importação pelo custo entregue."
+      ],
+      [
+        "Cabotagem",
+        "Faça a comparação com rodoviário porta a porta para a mesma carga, janela e nível de serviço, incluindo BAF, terminais, pontas rodoviárias e capital em trânsito."
+      ]
+    ],
+    "freight": "A média de revenda do diesel B S10 de 13 a 19/12 ficou em R$ 7,05/L, R$ 0,28 abaixo da referência ANTT de R$ 7,33/L, ou −3,82%. Os limites matemáticos de ±5% são R$ 6,9635 e R$ 7,6965/L. A regra usa oscilação superior a 5% frente à referência, medida pelo indicador semanal nacional. A leitura disponível não atinge o gatilho. Uma nova tabela depende de publicação da ANTT. O INCT-F acumulou 8,41% em 12 meses até novembro, ante 5,38% do INCT-L, diferença de 3,03 p.p. Revise data-base, tipo de operação e parcela de diesel para evitar dupla contagem no reajuste. Na simulação de orçamento, uma variação de 5% no preço do diesel movimentaria de 1,5% a 2,0% do custo total se o diesel representasse 30% a 40% do custo e o restante ficasse constante. O resultado oficial da semana de 20 a 26/12 está previsto para 29/12.",
+    "analysis": [
+      {
+        "title": "China, energia e câmbio",
+        "paragraphs": [
+          "O órgão de estatísticas da China divulgou em 27/12 alta interanual de 4,9% no lucro de grandes empresas industriais em novembro, após 20,1% em outubro. No acumulado de janeiro a novembro, o crescimento foi de 14,8% em base comparável, com alta de 16,4% na indústria de transformação. O resultado indica desaceleração dos lucros mensais. Volumes de importação, reservas de navios e tarifas por rota exigem indicadores próprios.",
+          "No petróleo, o ajuste de US$ 90,80 por barril do Brent para entrega em fevereiro de 2027 é do pregão de 24/12. A curva do CME na mesma sessão foi de US$ 88,22 para março, US$ 86,09 para abril, US$ 84,43 para maio e US$ 82,96 para junho. A EIA usa outra referência, a média anual do Brent à vista, projetada em US$ 96 para 2026 e US$ 85 para 2027.",
+          "A última PTAX de venda foi R$ 5,6779 em 24/12, ante R$ 5,6568 em 23/12. O futuro de trigo SRW de março de 2027 fechou em 550,25 centavos de dólar por bushel em 24/12, queda de 3,00 centavos. Converta ao custo entregue com prêmio, câmbio, frete, tributos e desembaraço."
+        ]
+      },
+      {
+        "title": "Brasil — agenda, inflação, atividade e juros",
+        "paragraphs": [
+          "O IPCA de novembro foi de 0,36% no mês e 4,82% em 12 meses. O IPCA-15 de dezembro marcou 0,67% no mês e acumulou 5,08% em 2026. A prévia tem janela própria de coleta. O IGP-M de novembro foi de 1,24% no mês e 6,26% em 12 meses.",
+          "O PIB real do 3º trimestre recuou 0,40% na margem e cresceu 1,10% ante igual trimestre de 2025. A Selic vigente é 13,75% a.a. Para 2027, o Focus de 18/12 indicou mediana de 0,60% para PIB, 5,38% para IPCA e 12,75% para Selic de fim de ano. O Relatório de Política Monetária do BCB projeta crescimento de 0,70% em 2027.",
+          "A semana começa com Focus previsto para 28/12. Em 29/12, a FGV prevê IGP-M de dezembro às 8h, o IBGE tem a PNAD Contínua na agenda e a ANP prevê o diesel da semana de Natal. Até a publicação, os valores de referência seguem identificados pelos períodos efetivamente observados."
+        ]
+      },
+      {
+        "title": "Diesel e paridade de importação",
+        "paragraphs": [
+          "A ANP reportou recuo semanal de 0,84% no diesel B S10 da revenda nacional e alta de 15,95% em 12 meses na semana encerrada em 19/12. A defasagem entre a janela de observação e a data de publicação importa para revisar cláusulas e para monitorar o piso rodoviário.",
+          "O SINDCOMB publicou em 23/12 a defasagem média atribuída à Abicom nos polos Petrobras: diesel −62% e −R$ 2,02, gasolina −12% e −R$ 0,37. A publicação identifica o universo da média, mas o boletim primário e o método completo, incluindo denominador, ponderação, unidade do valor monetário e especificação, seguem indisponíveis para validação. A ANP publicou PPI de R$ 5,60/L para diesel A em 11/12 em série própria. Paridade, realização e preço de revenda são etapas diferentes."
+        ]
+      },
+      {
+        "title": "Contêiner, granel e sobretaxas",
+        "paragraphs": [
+          "Os últimos WCI Drewry e FBX global públicos verificados foram US$ 4.609/FEU em 17/12 e US$ 3.706/FEU em 18/12. As cestas globais têm rotas e pesos próprios. O BDI de granel seco fechou em 3.248 pontos em 24/12, onze pontos abaixo da leitura anterior e 72,6% acima da referência de fim de 2025. O índice está em pausa de publicação até 03/01. Para trigo de granel, o BDI sinaliza a direção do mercado. A contratação exige cotação separada em US$/t por origem, destino, lote e janela. Cotação firme indisponível.",
+          "Na leitura regional Xeneta de 23/12, Extremo Oriente para costa leste sul-americana marcou US$ 6.232/FEU, contra US$ 678/FEU do Norte da Europa para a mesma região. A indicação da RateSeek Shanghai–Santos em 21/12 começa em US$ 6.281/40GP e US$ 6.049/20GP, com validade exibida até 18/01 e confirmação comercial pendente. Rotterdam–Santos segue sem tarifa específica pública com data e escopo comparáveis.",
+          "Para China–Brasil, os avisos da Maersk indicam PSS seco de US$ 750 para US$ 1.000 por 20 pés e de US$ 1.500 para US$ 2.000 por 40 pés, alta de 33,3% na sobretaxa, com nova vigência a partir de 07/01. Para Coreia do Sul e Vietnã, o aviso lista 10/01 e 12/01 nas respectivas linhas dedicadas. A regra varia com a origem e a modalidade comercial. No sentido Brasil–Europa, o aviso de redução informa US$ 200 por contêiner seco e US$ 0 por refrigerado nas rotas abrangidas, com data de cálculo a partir de 01/01. Valores de BAF, GRI e demais cobranças por embarque exigem proposta."
+        ]
+      },
+      {
+        "title": "Santos, bunker e cabotagem",
+        "paragraphs": [
+          "A programação da Autoridade Portuária de Santos em 27/12 listou janelas de atracação de contêineres em BTP e Embraport. São previsões, sujeitas a alteração. Para o Tecon Santos em 31/12, gates e pátio encerram às 15h e navios às 19h, com retomada às 7h de 01/01. A prontificação vai até o meio-dia de 31/12 e retorna às 7h de 04/01. Para Pecém e Suape, filas atuais ficaram sem verificação pública comparável.",
+          "A indicação entregue de VLSFO em Santos da OilPriceAPI é US$ 687,50/t em 24/12. A OilMonster indicou US$ 830,25/t em 23/12, em série de base distinta. A leitura mais recente de fim de semana encontrada não permitiu confirmar data de negociação equivalente. A ENGINE relatou congestionamento e cinco a oito dias de antecedência para VLSFO no levantamento de 23/12 publicado em 24/12. Em aviso separado de 24/12, a ENGINE reportou pausa nas vendas de bunker da Petrobras em 31/12 e 01/01.",
+          "Cabotagem conteinerizada movimentou 480,6 mil TEU no 3º trimestre, alta interanual de 3%, com contribuição das cargas feeder. Para decidir sobre mudança modal, compare custo e prazo porta a porta, frequência, pontas e estoque em trânsito. Tarifas firmes por corredor permanecem indisponíveis."
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "title": "China — lucro industrial ante o mesmo mês de 2025",
+        "unit": "%",
+        "source": "Instituto Nacional de Estatísticas da China, divulgações de 27/11 e 27/12",
+        "rows": [
+          {
+            "label": "Out/2026",
+            "value": 20.1
+          },
+          {
+            "label": "Nov/2026",
+            "value": 4.9
+          }
+        ]
+      },
+      {
+        "title": "Brent futuro — ajustes no pregão de 24/12",
+        "unit": "US$/barril",
+        "source": "CME Group, pregão de 24/12/2026",
+        "rows": [
+          {
+            "label": "Fev/2027",
+            "value": 90.8
+          },
+          {
+            "label": "Mar/2027",
+            "value": 88.22
+          },
+          {
+            "label": "Abr/2027",
+            "value": 86.09
+          },
+          {
+            "label": "Mai/2027",
+            "value": 84.43
+          },
+          {
+            "label": "Jun/2027",
+            "value": 82.96
+          }
+        ]
+      },
+      {
+        "title": "PTAX de venda — últimas observações",
+        "unit": "R$/US$",
+        "source": "Banco Central via Mesa do Dólar",
+        "rows": [
+          {
+            "label": "23/12/2026",
+            "value": 5.6568
+          },
+          {
+            "label": "24/12/2026",
+            "value": 5.6779
+          }
+        ]
+      },
+      {
+        "title": "Diesel B S10 — revenda média nacional",
+        "unit": "R$/L",
+        "source": "ANP, Síntese Semanal 51 de 2026",
+        "rows": [
+          {
+            "label": "Semana encerrada em 28/11",
+            "value": 7.25
+          },
+          {
+            "label": "Semana encerrada em 05/12",
+            "value": 7.19
+          },
+          {
+            "label": "Semana encerrada em 12/12",
+            "value": 7.11
+          },
+          {
+            "label": "Semana encerrada em 19/12",
+            "value": 7.05
+          }
+        ]
+      },
+      {
+        "title": "Inflação e custos — 12 meses até novembro",
+        "unit": "%",
+        "source": "IBGE, FGV IBRE e NTC&Logística/DECOPE",
+        "rows": [
+          {
+            "label": "IPCA",
+            "value": 4.82
+          },
+          {
+            "label": "IGP-M",
+            "value": 6.26
+          },
+          {
+            "label": "INCT-L",
+            "value": 5.38
+          },
+          {
+            "label": "INCT-F",
+            "value": 8.41
+          }
+        ]
+      },
+      {
+        "title": "PIB anual — projeções Focus e BCB",
+        "unit": "%",
+        "source": "Focus de 18/12 e Relatório de Política Monetária de dezembro de 2026",
+        "rows": [
+          {
+            "label": "Focus 2026",
+            "value": 1.69
+          },
+          {
+            "label": "BCB 2026",
+            "value": 1.7
+          },
+          {
+            "label": "Focus 2027",
+            "value": 0.6
+          },
+          {
+            "label": "BCB 2027",
+            "value": 0.7
+          }
+        ]
+      },
+      {
+        "title": "IPCA anual — projeções do Focus",
+        "unit": "%",
+        "source": "BCB/Focus de 18/12/2026",
+        "rows": [
+          {
+            "label": "2026",
+            "value": 5.2
+          },
+          {
+            "label": "2027",
+            "value": 5.38
+          }
+        ]
+      },
+      {
+        "title": "Contêiner — corredores regionais em 23/12",
+        "unit": "US$/FEU",
+        "source": "Xeneta XSI-C, 23/12/2026",
+        "rows": [
+          {
+            "label": "Extremo Oriente → Costa Leste da América do Sul",
+            "value": 6232
+          },
+          {
+            "label": "Norte da Europa → Costa Leste da América do Sul",
+            "value": 678
+          }
+        ]
+      },
+      {
+        "title": "Granel seco — duas últimas leituras do BDI",
+        "unit": "pontos",
+        "source": "Baltic Exchange via Reuters, 24/12/2026",
+        "rows": [
+          {
+            "label": "23/12/2026",
+            "value": 3259
+          },
+          {
+            "label": "24/12/2026",
+            "value": 3248
+          }
+        ]
+      },
+      {
+        "title": "PSS Maersk China–Brasil — contêiner seco de 40 pés",
+        "unit": "US$/contêiner de 40 pés",
+        "source": "Maersk, avisos de 24/11/2026 e 24/12/2026",
+        "rows": [
+          {
+            "label": "A partir de 10/12/2026",
+            "value": 1500
+          },
+          {
+            "label": "A partir de 07/01/2027",
+            "value": 2000
+          }
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-26",
     "title": "Diesel segue abaixo da referência da ANTT e Maersk anuncia sobretaxa Ásia–Brasil",
     "lead": "O primeiro sábado após o Natal mantém como referências o Brent de US$ 90,80 por barril no pregão de 24/12, para entrega em fevereiro de 2027, e a PTAX de venda de R$ 5,6779 no mesmo dia. O diesel S10 nacional de R$ 7,05/L, apurado de 13 a 19/12, está 3,82% abaixo da referência da ANTT. A próxima leitura da ANP sai em 29/12. No marítimo, a Maersk anunciou PSS de US$ 2.000 por contêiner seco de 40 pés da China para o Brasil a partir de 07/01. Em Santos, os gates do Tecon fecham às 15h em 31/12.",
