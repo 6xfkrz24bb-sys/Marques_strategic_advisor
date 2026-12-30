@@ -3,6 +3,7 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { notifyMateus, type Notification } from '@/lib/email-notification';
 import { badRequest, serverError } from '@/lib/http';
 import { isNotificationStatus, isUuid, type NotificationStatus } from '@/lib/lead-submission';
+import { previewLeadResponse } from '@/lib/analytics-fixtures';
 
 type Database = ReturnType<typeof createAdminClient>;
 
@@ -50,6 +51,10 @@ export async function deliverLeadNotification(database: Database, leadId: string
 export async function captureLead(request: NextRequest, lead: Lead, notification: Notification) {
   const key = request.headers.get('Idempotency-Key');
   if (!isUuid(key)) return badRequest('Identificador do envio inválido. Recarregue a página antes de iniciar outro envio.');
+
+  // Preview can exercise the real client confirmation contract, but cannot write or notify.
+  const fixture = previewLeadResponse(lead.email, key);
+  if (fixture) return fixture;
 
   let database: Database;
   let leadId: string;

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'marques-advisor-v1';
+const CACHE_NAME = 'marques-advisor-v2';
 const APP_SHELL = ['/', '/manifest.webmanifest', '/icons/marques-icon.svg', '/icons/marques-maskable.svg'];
 
 self.addEventListener('install', (event) => {
@@ -23,7 +23,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/api/')) return;
+  if (url.pathname.startsWith('/api/') || url.pathname === '/mce-analytics.js' || url.pathname.startsWith('/admin') || url.pathname === '/compra.html') return;
 
   event.respondWith(
     fetch(request)

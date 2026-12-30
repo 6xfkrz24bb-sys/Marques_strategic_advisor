@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { advisors, getAdvisor } from '@/lib/advisors';
 import { isEmail } from '@/lib/api-validation';
+import { analyticsPage, trackAnalytics } from '@/lib/analytics-client';
 import { LeadSubmissionError, submitSiteLead } from '@/lib/lead-submission';
 
 type ViewName = 'inicio' | 'areas' | 'diagnostico' | 'contato';
@@ -74,6 +75,8 @@ export function AdvisorPlatform({radar}: {radar?: import("react").ReactNode}) {
   const diagnosticNeedsRetry = quizAnswers.length === diagnosticArea.questions.length && !quizFinished;
   const alertMessage = view === 'diagnostico' ? diagnosticNotice : view === 'contato' ? contactNotice : '';
 
+  useEffect(() => { analyticsPage({ view }); }, [view]);
+
   function navigate(nextView: ViewName) {
     if (nextView !== 'contato' && !contactKey.current && !contactInFlight.current) setReportFile(null);
     setView(nextView);
@@ -135,6 +138,7 @@ export function AdvisorPlatform({radar}: {radar?: import("react").ReactNode}) {
         name: leadName, email: leadEmail, whatsapp: leadWhatsapp, company: leadCompany,
         agentId: diagnosticArea.id, answers
       });
+      trackAnalytics('generate_lead', { lead_type: 'diagnostico' });
       setQuizFinished(true);
       if (!confirmation.emailSent) {
         setDiagnosticNotice('Diagnóstico registrado. A notificação por e-mail ainda não foi confirmada.');
@@ -209,6 +213,7 @@ export function AdvisorPlatform({radar}: {radar?: import("react").ReactNode}) {
         ? { ...contact, subject: stockSubject, message: contact.message.trim() || stockDefaultMessage }
         : contact;
       const confirmation = await submitSiteLead('/api/contact', contactKey.current, { ...payload, report });
+      trackAnalytics('generate_lead', { lead_type: stockContact ? 'estoque' : 'contato' });
       contactKey.current = null;
       setContactNeedsRetry(false);
       setReportFile(null);
@@ -232,7 +237,7 @@ export function AdvisorPlatform({radar}: {radar?: import("react").ReactNode}) {
   }
 
   return (
-    <main className="min-h-screen consulting-page bg-brand-night text-brand-ivory">
+    <main data-mce-view={view} className="min-h-screen consulting-page bg-brand-night text-brand-ivory">
       <nav className="sticky top-0 z-40 border-b border-brand-ivory/[0.06] bg-brand-night/95 px-4 py-4 backdrop-blur md:px-10">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <button onClick={() => navigate('inicio')} className="flex items-center gap-2 text-left" aria-label="Ir para o início">
@@ -341,12 +346,12 @@ export function AdvisorPlatform({radar}: {radar?: import("react").ReactNode}) {
         <p className="mt-3">Gestão, finanças, operações e crescimento para pequenas e médias empresas.</p>
         <div className="mx-auto mt-5 max-w-md border-t border-brand-ivory/[0.08] pt-4">
           <p>Fale diretamente com um consultor</p>
-          <a href="https://wa.me/5585991366433?s=p" target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center justify-center gap-1.5 text-brand-gold transition-colors hover:text-brand-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold">
+          <a href="https://wa.me/5585991366433?s=p" target="_blank" rel="noopener noreferrer" onClick={() => trackAnalytics('whatsapp_click', { placement: 'footer_link' })} className="mt-1 inline-flex min-h-11 items-center justify-center gap-1.5 text-brand-gold transition-colors hover:text-brand-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold">
             <MessageCircle aria-hidden="true" className="h-3.5 w-3.5 stroke-[1.6]" />
             Conversar no WhatsApp
           </a>
           <div className="mt-2 hidden flex-col items-center gap-1.5 sm:flex">
-            <a href="https://wa.me/5585991366433?s=p" target="_blank" rel="noopener noreferrer" aria-label="Abrir conversa com a MCE pelo WhatsApp" className="rounded-md bg-white p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold">
+            <a href="https://wa.me/5585991366433?s=p" target="_blank" rel="noopener noreferrer" onClick={() => trackAnalytics('whatsapp_click', { placement: 'footer_qr' })} aria-label="Abrir conversa com a MCE pelo WhatsApp" className="rounded-md bg-white p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold">
               <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoCAIAAABkZftOAAAFdElEQVR4nO3dS45sJxBAQZfl/W+5vQCLARb5DlRHjFv1udVHDFLA5+fn5y/gz/q7/gDwGwkPAsKDgPAgIDwICA8CwoOA8CAgPAgIDwLCg4DwICA8CAgPAsKDgPAgIDwICA8CwoOA8CAgPAgIDwLCg4DwICA8CAgPAsKDgPAgIDwICA8CwoPAP9Nv8Pl8pt/iiNU9gavPP/33u059nl3V9502fW+kFQ8CwoOA8CAgPAgIDwLCg4DwIDA+x1uZnpOs7M6RXplHVfPGU7/jK/8Pp1jxICA8CAgPAsKDgPAgIDwICA8C2RxvZXp/2im7865Tc7DpedptXvl/2GXFg4DwICA8CAgPAsKDgPAgIDwIXDfHu830fq3duVy1/63ap/etrHgQEB4EhAcB4UFAeBAQHgSEBwFzvMNO7a/ju1nxICA8CAgPAsKDgPAgIDwICA8C183xXtnH9cq8bvo+wOr80tdZ8SAgPAgIDwLCg4DwICA8CAgPAtkc71v3oe3Ou3afw6l52ql53fS9f9/KigcB4UFAeBAQHgSEBwHhQUB4EPh8636nU07Nl07N8U69zu7rc5YVDwLCg4DwICA8CAgPAsKDgPAgML4fb/o8xun9b684tf/ttrnirlPPYXqeacWDgPAgIDwICA8CwoOA8CAgPAhk+/GqfW7T37c6Z7J6Dt86RzXHgy8kPAgIDwLCg4DwICA8CAgPAtl+vF3Tc6dTTs3TqnnjyvTneX2evMuKBwHhQUB4EBAeBIQHAeFBQHgQGJ/jTav23a3szoVO7WfbnQeeem6vzBtv2wdoxYOA8CAgPAgIDwLCg4DwICA8CIyfq3nb/rdTr7/inMk73TbvteJBQHgQEB4EhAcB4UFAeBAQHgSy+/FWbjuHc6WaT97G3PL/seJBQHgQEB4EhAcB4UFAeBAQHgSuux/v1P63U39/6rzK3dd/ZZ65q5rv3TZXtOJBQHgQEB4EhAcB4UFAeBAQHgTG53i33VN32xzp1OusPv/0PLD6XtPz3mlWPAgIDwLCg4DwICA8CAgPAsKDwHX78VZOzYtOfZ7b5kuvz7VWpufA7seDX0R4EBAeBIQHAeFBQHgQEB4Exud406b3cZ1yan/gqde5bS46fU7pSvV/YsWDgPAgIDwICA8CwoOA8CAgPAg8f67m9PmZ0+dJ3jZvPOWVuZz78eAXER4EhAcB4UFAeBAQHgSEB4HPK/Oiat41PXfaVZ3neWq/X/U8b/sdrXgQEB4EhAcB4UFAeBAQHgSEB4HxOV6132l67vTKfXS37UOb5lxNYEl4EBAeBIQHAeFBQHgQEB4Enj9Xc1d1HuYr9/jdNge77fmcYsWDgPAgIDwICA8CwoOA8CAgPAiMz/Fe2fe1Oxea3o83/dyqfXq3nQtaseJBQHgQEB4EhAcB4UFAeBAQHgTG53gr1Vxl+l64XdW9c9VzOPW73/Y6u6x4EBAeBIQHAeFBQHgQEB4EhAeBbI63Mj0f2/XK/XjTc7bb9hNOzzndjwdfSHgQEB4EhAcB4UFAeBAQHgSum+PdppoLVfsAT7ntHMsV+/HgFxEeBIQHAeFBQHgQEB4EhAcBc7w/5LZzOKffd9qp951+bitWPAgIDwLCg4DwICA8CAgPAsKDwHVzvNf3cU2fYzk9v5pWnYdZfd8VKx4EhAcB4UFAeBAQHgSEBwHhQeAzPTe7bX6yctsc6bb790657fk4VxN+EeFBQHgQEB4EhAcB4UFAeBAYn+MB/2XFg4DwICA8CAgPAsKDgPAgIDwICA8CwoOA8CAgPAgIDwLCg4DwICA8CAgPAsKDgPAgIDwICA8CwoOA8CAgPAgIDwLCg4DwICA8CAgPAsKDgPAgIDwI/Au9ABhZ1qfJ7QAAAABJRU5ErkJggg==" alt="QR Code para conversar com a MCE pelo WhatsApp" width={120} height={120} className="block h-[120px] w-[120px] rounded-sm" />
             </a>
             <p>Escaneie com a câmera do celular</p>

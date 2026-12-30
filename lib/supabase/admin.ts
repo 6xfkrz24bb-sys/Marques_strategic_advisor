@@ -1,4 +1,5 @@
 import { createClient as createSupabaseClient } from '@supabase/supabase-js';
+import { isolatedAnalyticsEnvironment } from '@/lib/analytics-fixtures';
 
 function normalizeSupabaseUrl(value?: string) {
   if (!value) return undefined;
@@ -28,6 +29,7 @@ function findMatchingIntegrationSecret(url: string) {
 }
 
 export function createAdminClient() {
+  if (isolatedAnalyticsEnvironment()) throw new Error('Banco real desativado na homologação.');
   const url = normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL);
   const secretKey = url
     ? findMatchingIntegrationSecret(url)
