@@ -13,7 +13,13 @@ declare global {
 }
 
 function reportGoogleAdsTrialConversion(userId?: string) {
-  if (typeof window.gtag !== 'function') return;
+  if (typeof window.gtag !== 'function' || !window.MCEAnalytics?.adsAllowed()) return;
+  try {
+    const pref = JSON.parse(window.localStorage.getItem('mce.privacy.v1') || 'null');
+    if (pref?.ads !== true || !Number.isFinite(pref.at) ||
+        pref.at > Date.now() || Date.now() - pref.at >= 180 * 86400000 ||
+        window.location.hostname !== 'www.marquesadvisors.com.br') return;
+  } catch { return; }
 
   const conversionKey = `google-ads-trial-conversion:${GOOGLE_ADS_TRIAL_CONVERSION_ID}:${userId || 'anonymous'}`;
   if (window.sessionStorage.getItem(conversionKey)) return;
