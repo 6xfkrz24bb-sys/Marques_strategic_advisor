@@ -1,11 +1,11 @@
 import { AdvisorPlatform } from '@/components/AdvisorPlatform';
-import editions from './radar/editions.json';
+import { radarCatalog } from './radar/catalog';
 
 export default function HomePage() {
-  const e=editions[0];
+  const e=radarCatalog.latest;
   const metrics=[/ptax|dólar/i,/diesel/i,/brent/i,/selic/i].map(pattern=>e.data.find(row=>pattern.test(row[0])&&!/projeção/i.test(row[0])));
   return <AdvisorPlatform radar={
-    <aside className="mx-auto max-w-7xl px-6 pt-6 lg:px-10">
+    <aside data-mce-radar-day={e.date} className="mx-auto max-w-7xl px-6 pt-6 lg:px-10">
       <a href="/radar" className="group block border border-brand-line bg-brand-panel px-4 py-4 transition hover:border-brand-gold sm:px-6" aria-label="Ver o resumo executivo e o relatório macroeconômico mais recente">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="text-sm text-brand-ivory"><strong className="mr-3 text-brand-gold">MCE Insights</strong>Radar Econômico</span>

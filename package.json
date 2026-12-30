@@ -4,9 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node --experimental-strip-types scripts/validate-radar.cjs && next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "radar:validate": "node --experimental-strip-types scripts/validate-radar.cjs",
+    "radar:test": "node --experimental-strip-types --test tests/radar-publication.test.cjs",
+    "radar:verify": "node --experimental-strip-types scripts/verify-radar-publication.cjs"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

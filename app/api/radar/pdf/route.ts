@@ -1,5 +1,5 @@
 import {createAdminClient} from '@/lib/supabase/admin';
-import editions from '@/app/radar/editions.json';
+import { radarCatalog } from '@/app/radar/catalog';
 import {renderReport} from './report';
 import {radarFixtureMode} from '@/lib/analytics-fixtures';
 export const runtime='nodejs';
@@ -10,7 +10,7 @@ export async function POST(req:Request){
  const input=await req.json().catch(()=>null);
  if(typeof input?.email!=='string'||typeof input?.name!=='string')return fail(400);
  const email=input.email.trim().toLowerCase(),name=input.name.trim();
- const edition=editions.find(e=>e.date===input.day);
+ const edition=radarCatalog.exact(input.day);
  if(!edition||name.length<2||name.length>100||!/[a-zÀ-ÿ]/i.test(name)||email.length>254||!/^\S+@[^\s@]+\.[^\s@]+$/.test(email)||email.split('@').length!==2)return fail(400);
  const fixture=radarFixtureMode(email);
  if(fixture==='blocked')return fail(403);
